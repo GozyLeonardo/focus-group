@@ -28,7 +28,7 @@ export function Hero(){
 
           <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.34}} className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className="btn btn-primary">Schedule a consultation</Link>
-            <Link href="/solutions" className="btn btn-outline">Explore our businesses</Link>
+            <Link href="/businesses" className="btn btn-outline">Explore our businesses</Link>
           </motion.div>
 
           <motion.dl initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.5}} className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4">
@@ -42,37 +42,37 @@ export function Hero(){
         </div>
 
         <motion.div initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} transition={{delay:.18,duration:.75}} className="relative">
-          <div className="rounded-3xl border border-slate-200 bg-[#071033] p-6 shadow-[0_30px_70px_-30px_rgba(7,16,51,.45)] sm:p-8">
+          <div className="rounded-3xl border border-[#2233ff] bg-gradient-to-br from-[#010ed0] via-[#0a17e6] to-[#2233ff] p-6 shadow-[0_30px_70px_-30px_rgba(1,14,208,.55)] sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[.18em] text-[#8fa0ff]">The group</p>
+                <p className="text-[11px] font-bold uppercase tracking-[.18em] text-white/75">The group</p>
                 <h2 className="mt-2 font-display text-2xl font-bold text-white">Five businesses. One focus.</h2>
               </div>
-              <span className="hidden shrink-0 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80 sm:block">RC 1511690</span>
+              <span className="hidden shrink-0 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/90 sm:block">RC 1511690</span>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3">
               {site.businesses.slice(0,4).map(b=>(
-                <div key={b.slug} className="flex h-16 items-center justify-center rounded-xl bg-white px-3">
-                  <Image src={b.logo} alt={b.name} width={200} height={48} className="max-h-9 w-auto object-contain"/>
+                <div key={b.slug} className="flex h-20 items-center justify-center rounded-xl bg-white px-3 shadow-lg ring-1 ring-white/40">
+                  <Image src={b.logo} alt={b.name} width={220} height={56} className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
                 </div>
               ))}
-              <div className="col-span-2 flex h-16 items-center justify-between rounded-xl bg-white px-4">
-                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={200} height={48} className="max-h-9 w-auto object-contain"/>
+              <div className="col-span-2 flex h-20 items-center justify-between rounded-xl bg-white px-4 shadow-lg ring-1 ring-white/40">
+                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={220} height={56} className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">+ Group services</span>
               </div>
             </div>
 
-            <div className="mt-6 rounded-xl border border-white/10 bg-white/[.06] p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#8fa0ff]">QMS policy</p>
-              <p className="mt-2 text-[13px] leading-relaxed text-white/70">{site.qms}</p>
+            <div className="mt-6 rounded-xl border border-white/25 bg-white/[.10] p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/75">QMS policy</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-white/80">{site.qms}</p>
             </div>
 
-            <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.03] p-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-[13px] font-bold text-emerald-300">★</span>
+            <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/25 bg-white/[.08] p-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-300/25 text-[13px] font-bold text-emerald-100">★</span>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/40">Award</p>
-                <p className="text-[12.5px] font-semibold leading-snug text-white/85">ICT Provider of the Year 2024</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/60">Award</p>
+                <p className="text-[12.5px] font-semibold leading-snug text-white/95">ICT Provider of the Year 2024</p>
               </div>
             </div>
           </div>
@@ -99,8 +99,8 @@ export function Businesses(){
           {site.businesses.map((b,i)=>(
             <Reveal key={b.slug} delay={i*.06}>
               <Link href={`/businesses/${b.slug}`} className="card group flex h-full flex-col overflow-hidden">
-                <div className="flex h-24 items-center justify-center border-b border-slate-100 bg-slate-50/70 px-6">
-                  <Image src={b.logo} alt={b.name} width={220} height={56} className="max-h-10 w-auto object-contain"/>
+                <div className="flex h-28 items-center justify-center border-b border-slate-100 bg-white px-6">
+                  <Image src={b.logo} alt={b.name} width={260} height={70} className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{b.theme}</p>
@@ -327,22 +327,77 @@ export function CTA(){
 }
 
 export function ContactForm(){
-  const [sent,setSent]=useState(false);
-  if(sent) return (
+  const [status, setStatus] = useState<"idle"|"sending"|"sent"|"manual"|"error">("idle");
+  const [error, setError] = useState("");
+  const [mailto, setMailto] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setError("");
+
+    const form = new FormData(e.currentTarget);
+    const payload = {
+      name: String(form.get("name") ?? ""),
+      email: String(form.get("email") ?? ""),
+      company: String(form.get("company") ?? ""),
+      message: String(form.get("message") ?? ""),
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data.error || "Something went wrong. Please try again.");
+        setStatus("error");
+        return;
+      }
+      if (data.delivered) {
+        setStatus("sent");
+      } else {
+        setMailto(data.mailto || "");
+        setStatus("manual");
+      }
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+      setStatus("error");
+    }
+  }
+
+  if (status === "sent") return (
     <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
       <p className="font-display text-lg font-bold text-emerald-800">Enquiry received</p>
       <p className="mt-2 text-sm text-emerald-700">A Focus Group specialist will contact you within one business day.</p>
     </div>
   );
+
+  if (status === "manual") return (
+    <div className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
+      <p className="font-display text-lg font-bold text-amber-900">One more step</p>
+      <p className="mt-2 text-sm text-amber-800">Your enquiry is ready. Send it from your email app and our team will respond within one business day.</p>
+      <a href={mailto} className="btn btn-primary mt-5">Open email and send</a>
+      <button type="button" onClick={()=>setStatus("idle")} className="mt-3 block w-full text-[13px] font-semibold text-amber-900 underline">Back to form</button>
+    </div>
+  );
+
   return (
-    <form className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onSubmit={e=>{e.preventDefault(); setSent(true);}}>
+    <form className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onSubmit={handleSubmit} noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-[13px] font-semibold">Name<input required className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Your name"/></label>
-        <label className="text-[13px] font-semibold">Email<input required type="email" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="you@company.com"/></label>
+        <label className="text-[13px] font-semibold">Name<input name="name" required autoComplete="name" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Your name"/></label>
+        <label className="text-[13px] font-semibold">Email<input name="email" required type="email" autoComplete="email" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="you@company.com"/></label>
       </div>
-      <label className="text-[13px] font-semibold">Company<input className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Company (optional)"/></label>
-      <label className="text-[13px] font-semibold">Message<textarea required rows={4} className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Tell us about your ICT challenge"/></label>
-      <button className="btn btn-primary" type="submit">Send enquiry</button>
+      <label className="text-[13px] font-semibold">Company<input name="company" autoComplete="organization" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Company (optional)"/></label>
+      <label className="text-[13px] font-semibold">Message<textarea name="message" required rows={4} className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Tell us about your ICT challenge"/></label>
+      {status === "error" && <p className="rounded-lg bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700">{error}</p>}
+      <button className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Send enquiry"}
+      </button>
+      <p className="text-center text-[11.5px] text-slate-400">We reply within one business day. No spam, ever.</p>
     </form>
   );
 }

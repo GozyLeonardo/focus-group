@@ -1,5 +1,4 @@
 export const dynamic = "force-dynamic";
-import Link from "next/link";
 import { site } from "@/data/site";
 import { PageHero, PageCTA } from "@/components/PageParts";
 import { Faq } from "@/components/Sections";

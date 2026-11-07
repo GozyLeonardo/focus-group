@@ -11,7 +11,7 @@ A dynamic (server-rendered on every request) rebuild of `focusgroupng.net` using
 - **React 19.3**, **TypeScript**
 - **Tailwind CSS v4** via `@tailwindcss/postcss` + `postcss.config.mjs`
 - **framer-motion** for reveal / accordion / page-enter animation
-- **Fonts:** Sora (display) + Inter (body) via `next/font`
+- **Fonts:** Plus Jakarta Sans (display) + Inter (body) via `next/font`
 - **Deploy:** Vercel project `focus-group` (team `gozy-leonardos-projects`)
 
 ## Routes
@@ -31,6 +31,17 @@ A dynamic (server-rendered on every request) rebuild of `focusgroupng.net` using
 | `/contact` | Direct lines, offices, enquiry form |
 | `/faq` | Accordion FAQ |
 | `/api/status` | Live JSON status endpoint |
+| `/api/contact` | Enquiry handler — sends via Resend when `RESEND_API_KEY` is set, otherwise returns a prefilled `mailto:` fallback |
+
+## Contact form environment
+
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Optional. When set, enquiries are emailed directly. |
+| `CONTACT_TO` | Optional. Recipient (defaults to `info@focusgroupng.com`). |
+| `CONTACT_FROM` | Optional. Verified Resend sender. |
+
+Without a key the form does not pretend to succeed — it hands the user a prefilled email so the enquiry still reaches the team.
 
 ## Brand assets
 

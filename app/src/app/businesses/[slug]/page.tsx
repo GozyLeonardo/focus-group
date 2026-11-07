@@ -5,7 +5,14 @@ import { notFound } from "next/navigation";
 import { site } from "@/data/site";
 import { PageHero, PageCTA } from "@/components/PageParts";
 
-export const metadata = { title: "Our Businesses | Focus Group" };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const b = site.businesses.find(x => x.slug === slug);
+  return {
+    title: b ? `${b.name} | Focus Group` : "Our Businesses | Focus Group",
+    description: b?.desc,
+  };
+}
 
 export default async function Biz({ params }: { params: Promise<{ slug: string }> }){
   const { slug } = await params;
@@ -16,15 +23,16 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
 
   return (
     <main>
-      <section className="border-b border-slate-100 bg-[#071033] py-14 text-white sm:py-18">
-        <div className="container-x">
-          <Link href="/businesses" className="text-[12px] font-semibold text-white/50 hover:text-white">← All businesses</Link>
+      <section className="relative overflow-hidden border-b border-[#0a17e6] bg-[#010ed0] py-14 text-white sm:py-18">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_22rem_at_90%_-10%,rgba(255,255,255,.25),transparent_60%)]" />
+        <div className="container-x relative">
+          <Link href="/businesses" className="text-[12px] font-semibold text-white/70 hover:text-white">← All businesses</Link>
           <div className="mt-6 flex flex-wrap items-center gap-6">
-            <div className="flex h-20 items-center rounded-xl bg-white px-5">
-              <Image src={b.logo} alt={b.name} width={240} height={60} className="max-h-11 w-auto object-contain"/>
+            <div className="flex h-24 items-center rounded-2xl bg-white px-6 shadow-2xl ring-4 ring-white/25">
+              <Image src={b.logo} alt={b.name} width={300} height={90} className="max-h-14 w-auto object-contain saturate-150 contrast-125"/>
             </div>
             <div>
-              <p className="eyebrow !text-[#8fa0ff]">{b.theme}</p>
+              <p className="eyebrow !text-white/80">{b.theme}</p>
               <h1 className="mt-2 text-[clamp(1.8rem,3.6vw,2.75rem)] font-bold leading-tight">{b.name}</h1>
             </div>
           </div>

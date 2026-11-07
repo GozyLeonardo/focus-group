@@ -27,7 +27,7 @@ export default function Careers(){
                   <p className="font-display text-[15px] font-bold">{r.title}</p>
                   <p className="text-[13px] text-slate-500">{r.location} · {r.type}</p>
                 </div>
-                <a href={`mailto:${site.email}?subject=Application: ${encodeURIComponent(r.title)}`} className="btn btn-outline !px-4 !py-2 !text-[13px] w-fit">Apply</a>
+                <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Application: ${r.title}`)}`} className="btn btn-outline !px-4 !py-2 !text-[13px] w-fit">Apply</a>
               </div>
             ))}
           </div>

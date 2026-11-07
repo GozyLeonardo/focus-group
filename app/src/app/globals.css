@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
   --color-brand: #010ed0;
   --color-ink: #071033;
 }
@@ -19,8 +19,8 @@ body {
 }
 
 h1, h2, h3, .font-display {
-  font-family: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
-  letter-spacing: -0.025em;
+  font-family: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  letter-spacing: -0.03em;
 }
 
 ::selection { background: #010ed0; color: #fff; }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Preloader from "@/components/Preloader";
 import RoutePreloader from "@/components/RoutePreloader";
@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 const inter = Inter({ subsets:["latin"], variable:"--font-inter", display:"swap" });
-const sora = Sora({ subsets:["latin"], variable:"--font-sora", display:"swap" });
+const display = Plus_Jakarta_Sans({ subsets:["latin"], variable:"--font-jakarta", display:"swap" });
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -23,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }){
-  return <html lang="en" className={`${inter.variable} ${sora.variable}`}><body><Preloader/><RoutePreloader/><Header/>{children}<Footer/></body></html>;
+  return <html lang="en" className={`${inter.variable} ${display.variable}`}><body><Preloader/><RoutePreloader/><Header/>{children}<Footer/></body></html>;
 }

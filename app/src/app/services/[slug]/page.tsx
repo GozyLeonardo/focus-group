@@ -4,7 +4,14 @@ import { notFound } from "next/navigation";
 import { site } from "@/data/site";
 import { PageCTA } from "@/components/PageParts";
 
-export const metadata = { title: "Our Solutions | Focus Group" };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const s = site.services.find(x => x.slug === slug);
+  return {
+    title: s ? `${s.name} | Focus Group` : "Our Solutions | Focus Group",
+    description: s?.desc,
+  };
+}
 
 export default async function Svc({ params }: { params: Promise<{ slug: string }> }){
   const { slug } = await params;
