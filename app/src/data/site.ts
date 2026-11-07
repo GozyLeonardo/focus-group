@@ -1,0 +1,51 @@
+export const site = {
+  name: "Focus Group Limited",
+  tagline: "Simplifying IT for a complex world.",
+  description:
+    "Focus Group is a conglomerate of Information and Communication Technology (ICT) companies with a clear and dedicated focus on providing end-to-end ICT solutions and services to solve present and future problems.",
+  phoneDisplay: "+234 903 492 2433",
+  phoneHref: "tel:+2349034922433",
+  email: "info@focusgroupng.com",
+  website: "https://www.focusgroupng.net",
+  qms: "Focus Group delivers quality ICT products and services in accordance with ISO 9001:2015 standards and all applicable laws or regulations, ensuring continuous improvement and customer satisfaction.",
+  ceo: { name: "Oladipo Raji", title: "President / CEO, Focus Group Limited" },
+  award: "Nigeria's Best Visionary ICT Solutions Service Provider of the Year 2024",
+  stats: [
+    { label: "Annual Turnover", value: "₦0B+", suffix: "billion+" },
+    { label: "States Coverage", value: "36+FCT", suffix: "+FCT" },
+    { label: "Customers", value: "500+", suffix: "+" },
+    { label: "Partners", value: "120+", suffix: "+" },
+  ],
+  offices: [
+    { name: "Head Office", lines: ["Block 75 Plot 15, Ichie Mike Ejezie", "Off Fola Osibo, Lekki Phase 1, Lagos, Nigeria"], phone: "+234 903 492 2433" },
+    { name: "Northern Office", lines: ["Suite 306a, DBM Plaza,", "Opposite First Forty, Wuse 2, Abuja"], email: "info@focusgroupng.com" },
+    { name: "Southern Office", lines: ["No.2 Boniface Close, Jabez Close,", "Off St. Johns, Ohia Akwu-Achi, Obia/Akpor LGA, Rivers"] },
+  ],
+  businesses: [
+    { slug: "infrafocus", name: "InfraFocus", desc: "Free up your internal resources — we handle day-to-day support, management and monitoring of your IT infrastructure.", theme: "Infrastructure, networks & managed support" },
+    { slug: "softfocus", name: "SoftFocus", desc: "Web development services to establish an impactful online presence and reach your target audience effectively.", theme: "Software, web & digital platforms" },
+    { slug: "smartfocus", name: "SmartFocus", desc: "Our experts identify vulnerabilities, assess risks and implement robust security measures to safeguard your systems and data.", theme: "Cybersecurity & risk" },
+    { slug: "connectfocus", name: "ConnectFocus", desc: "Connectivity, cloud and network solutions that keep your business connected — cloud, virtualization and network infrastructure.", theme: "Connectivity, cloud & networks" },
+    { slug: "softsolutions", name: "SoftSolutions Concept", desc: "Custom mobile apps that align with your brand and goals, across various mobile platforms.", theme: "Mobile apps & bespoke software" },
+  ],
+  services: [
+    { slug: "managed-services", name: "Managed Services", desc: "End-to-end IT operations, monitoring and support." },
+    { slug: "security", name: "Security", desc: "Risk assessment, security architecture and compliance." },
+    { slug: "infrastructure", name: "Infrastructure", desc: "Network, virtualization and data-centre infrastructure." },
+    { slug: "automation", name: "Automation", desc: "Workflow automation and intelligent operations." },
+    { slug: "software", name: "Software", desc: "Enterprise software and custom platforms." },
+    { slug: "bespoke", name: "Bespoke Solutions", desc: "Tailored ICT solutions for specific industries." },
+  ],
+  why: [
+    { title: "Cost-effectiveness", desc: "Affordable IT solutions that help you reduce costs and improve your bottom line." },
+    { title: "Innovative Technology", desc: "Up-to-date with the latest technology trends — innovative solutions that keep you ahead of the competition." },
+    { title: "Industry Expertise", desc: "Tailored solutions for healthcare, finance, manufacturing and more — built around your unique needs." },
+    { title: "Scalability", desc: "Our solutions are scalable and can grow with your business, ensuring the most value from your investment." },
+  ],
+  faqs: [
+    { q: "What services does Focus Group provide?", a: "Managed services, security, infrastructure, automation, software and bespoke ICT solutions across our five businesses: InfraFocus, SoftFocus, SmartFocus, ConnectFocus and SoftSolutions Concept." },
+    { q: "Where is Focus Group located?", a: "Head Office in Lekki Phase 1, Lagos, with Northern (Wuse 2, Abuja) and Southern (Rivers) offices." },
+    { q: "How do I contact support?", a: "Client Support via +234 903 492 2433 or info@focusgroupng.com, or use our Contact page to schedule a consultation." },
+    { q: "Is Focus Group ISO certified?", a: "Yes — our QMS policy aligns with ISO 9001:2015 standards for quality ICT products and services." },
+  ],
+} as const;

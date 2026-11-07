@@ -1,0 +1,3 @@
+import { site } from "@/data/site";
+export const metadata={title:"Clients & Partners | Focus Group"};
+export default function Clients(){return <main className="mx-auto max-w-5xl px-5 py-14"><p className="chip">Clients & Partners</p><h1 className="mt-3 text-5xl font-bold">Organizations recognized our work.</h1><div className="mt-6 rounded-2xl bg-[#00a651] p-6 text-white"><p className="text-xl font-bold">{site.award}</p></div><p className="mt-6 text-slate-700">We work in partnership with all the major technology suppliers, developing first-class solutions for our clients. Partnering for the future.</p></main>;}

@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root{
+  --fg-blue:#010ed0; --fg-navy:#0a0d31; --fg-red:#da251d; --fg-ink:#242627;
+}
+
+html{scroll-behavior:smooth}
+body{background:#f7f8ff;color:#0a0d31;font-family:"Inter Tight",Inter,system-ui,sans-serif;overflow-x:hidden}
+::selection{background:#010ed0;color:#fff}
+/* Futuristic helpers */
+.glass{background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14)}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px}
+.glow{box-shadow:0 0 60px rgba(1,14,208,.45)}
+.btn-primary{background:#010ed0;color:#fff;font-weight:600;border-radius:999px;padding:.85rem 1.6rem;display:inline-flex;align-items:center;gap:.5rem;transition:.25s}
+.btn-primary:hover{background:#0a0d31;transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.85rem 1.6rem;display:inline-flex;align-items:center;gap:.5rem;transition:.25s}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.chip{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#010ed0;font-weight:700}
+.card-hover{transition:.3s}
+.card-hover:hover{transform:translateY(-6px);border-color:#010ed0;box-shadow:0 20px 60px rgba(1,14,208,.22)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{animation:marquee 22s linear infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 40px rgba(1,14,208,.35)}50%{box-shadow:0 0 90px rgba(1,14,208,.75)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes scan{0%{top:-10%}100%{top:110%}}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+.animate-glow{animation:pulseGlow 4s ease-in-out infinite}
+.aurora{background:linear-gradient(120deg,#010ed0,#7b2ff7,#00d4ff,#010ed0);background-size:300% 300%;animation:gradientShift 10s ease infinite}
+.scanline{position:absolute;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,rgba(0,212,255,.12),transparent);animation:scan 6s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
