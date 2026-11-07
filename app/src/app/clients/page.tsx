@@ -1,3 +1,37 @@
+export const dynamic = "force-dynamic";
 import { site } from "@/data/site";
-export const metadata={title:"Clients & Partners | Focus Group"};
-export default function Clients(){return <main className="mx-auto max-w-5xl px-5 py-14"><p className="chip">Clients & Partners</p><h1 className="mt-3 text-5xl font-bold">Organizations recognized our work.</h1><div className="mt-6 rounded-2xl bg-[#00a651] p-6 text-white"><p className="text-xl font-bold">{site.award}</p></div><p className="mt-6 text-slate-700">We work in partnership with all the major technology suppliers, developing first-class solutions for our clients. Partnering for the future.</p></main>;}
+import { PageHero, PageCTA } from "@/components/PageParts";
+
+export const metadata = { title: "Clients & Partners | Focus Group" };
+
+export default function Clients(){
+  return (
+    <main>
+      <PageHero eyebrow="Clients & Partners" title="Organizations recognized our work." intro="We work in partnership with the major technology suppliers, developing first-class solutions for our clients."/>
+
+      <section className="py-16 sm:py-20">
+        <div className="container-x">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-7">
+            <p className="text-[10px] font-bold uppercase tracking-[.14em] text-emerald-700">Award</p>
+            <p className="mt-2 font-display text-xl font-bold leading-snug text-emerald-900">{site.award}</p>
+          </div>
+
+          <h2 className="mt-12 text-[1.35rem] font-bold">Partnering for the future</h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">
+            We work with all the major technology suppliers so that every recommendation is grounded in proven platforms — and every solution is supported end to end.
+          </p>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {["Infrastructure","Security","Cloud & Connectivity","Software"].map(c=>(
+              <div key={c} className="rounded-xl border border-slate-200 bg-white p-5 text-center">
+                <p className="text-[13px] font-semibold text-slate-700">{c}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <PageCTA title="Become a partner" body="If you supply technology that complements our portfolio, we would like to hear from you."/>
+    </main>
+  );
+}

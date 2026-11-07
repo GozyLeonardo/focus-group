@@ -4,26 +4,78 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { site } from "@/data/site";
-import { Reveal, Counter, Marquee, LiveBadge } from "./Motion";
-
-const heroImg = "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1600&auto=format&fit=crop";
+import { Reveal, Marquee, LiveBadge } from "./Motion";
 
 export function Hero(){
   return (
-    <section className="relative overflow-hidden bg-white">
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-white"/>
-      <div className="container-x relative grid gap-12 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
+    <section className="relative overflow-hidden border-b border-slate-100 bg-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_80%_-10%,#eef1ff_0%,transparent_60%)]" />
+      <div className="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
         <div>
-          <motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.6}} className="flex flex-wrap items-center gap-3"><span className="rounded-full bg-[#010ed0]/10 px-3 py-1 text-xs font-bold text-[#010ed0]">ISO 9001:2015 Certified</span><LiveBadge/></motion.div>
-          <motion.h1 initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{delay:.12,duration:.75}} className="mt-6 text-[42px] leading-[1.05] font-bold md:text-6xl">Simplifying IT<br/>for a <span className="text-[#010ed0]">complex world.</span></motion.h1>
-          <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.3}} className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate-600">{site.description}</motion.p>
-          <motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{delay:.45}} className="mt-8 flex flex-wrap gap-3"><Link href="/contact" className="btn btn-primary">Schedule Consultation <span>→</span></Link><Link href="/solutions" className="btn btn-outline">Explore Solutions</Link></motion.div>
-          <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.6}} className="mt-10 grid grid-cols-2 gap-6 border-t pt-8 sm:grid-cols-4">{site.stats.map((s,i)=>(<div key={s.label}><p className="font-display text-3xl font-bold text-[#071033]"><Counter to={500+i*80} suffix="+"/></p><p className="mt-1 text-xs font-semibold tracking-wide uppercase text-slate-500">{s.label}</p></div>))}</motion.div>
+          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.5}} className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-full border border-[#d9e0ff] bg-[#f4f6ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#010ed0]">ISO 9001:2015 CERTIFIED</span>
+            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">RC 1511690</span>
+            <LiveBadge/>
+          </motion.div>
+
+          <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.08,duration:.7}} className="mt-6 text-[clamp(2.5rem,5vw,3.9rem)] font-bold leading-[1.04]">
+            Simplifying IT<br/>for a <span className="text-[#010ed0]">complex world.</span>
+          </motion.h1>
+
+          <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.22}} className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate-600">
+            {site.description}
+          </motion.p>
+
+          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.34}} className="mt-8 flex flex-wrap gap-3">
+            <Link href="/contact" className="btn btn-primary">Schedule a consultation</Link>
+            <Link href="/solutions" className="btn btn-outline">Explore our businesses</Link>
+          </motion.div>
+
+          <motion.dl initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.5}} className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4">
+            {site.proof.map(p=>(
+              <div key={p.label}>
+                <dt className={`font-display font-bold leading-none text-[#071033] ${p.value.length > 6 ? "text-[1.05rem]" : "text-[1.6rem]"}`}>{p.value}</dt>
+                <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[.1em] text-slate-500">{p.label}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
-        <motion.div initial={{opacity:0,scale:.96}} animate={{opacity:1,scale:1}} transition={{delay:.25,duration:.8}} className="relative">
-          <div className="overflow-hidden rounded-3xl shadow-[0_30px_80px_rgba(7,16,51,.18)]"><Image src={heroImg} alt="Focus Group ICT team" width={1200} height={900} className="aspect-[4/3] w-full object-cover"/></div>
-          <div className="absolute -bottom-5 left-5 right-5 sm:left-8 sm:right-auto rounded-2xl border bg-white p-5 shadow-xl sm:min-w-[320px]"><p className="text-xs font-bold tracking-[.15em] uppercase text-[#010ed0]">QMS Policy</p><p className="mt-2 text-sm leading-relaxed text-slate-600">{site.qms}</p></div>
-          <div className="absolute -top-4 -right-2 hidden rounded-2xl bg-[#071033] px-4 py-3 text-white shadow-xl sm:block"><p className="text-xs text-white/60">Award</p><p className="text-sm font-bold">ICT Provider of the Year 2024</p></div>
+
+        <motion.div initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} transition={{delay:.18,duration:.75}} className="relative">
+          <div className="rounded-3xl border border-slate-200 bg-[#071033] p-6 shadow-[0_30px_70px_-30px_rgba(7,16,51,.45)] sm:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[.18em] text-[#8fa0ff]">The group</p>
+                <h2 className="mt-2 font-display text-2xl font-bold text-white">Five businesses. One focus.</h2>
+              </div>
+              <span className="hidden shrink-0 rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/80 sm:block">RC 1511690</span>
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {site.businesses.slice(0,4).map(b=>(
+                <div key={b.slug} className="flex h-16 items-center justify-center rounded-xl bg-white px-3">
+                  <Image src={b.logo} alt={b.name} width={200} height={48} className="max-h-9 w-auto object-contain"/>
+                </div>
+              ))}
+              <div className="col-span-2 flex h-16 items-center justify-between rounded-xl bg-white px-4">
+                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={200} height={48} className="max-h-9 w-auto object-contain"/>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">+ Group services</span>
+              </div>
+            </div>
+
+            <div className="mt-6 rounded-xl border border-white/10 bg-white/[.06] p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#8fa0ff]">QMS policy</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-white/70">{site.qms}</p>
+            </div>
+
+            <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[.03] p-4">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-[13px] font-bold text-emerald-300">★</span>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/40">Award</p>
+                <p className="text-[12.5px] font-semibold leading-snug text-white/85">ICT Provider of the Year 2024</p>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
       <Marquee items={["InfraFocus","SoftFocus","SmartFocus","ConnectFocus","SoftSolutions","Managed Services","Cybersecurity","Automation"]}/>
@@ -31,44 +83,266 @@ export function Hero(){
   );
 }
 
-export function Why(){
-  return <section className="bg-slate-50 py-20"><div className="container-x"><Reveal><p className="eyebrow">Who we are</p><div className="mt-3 flex flex-wrap items-end justify-between gap-4"><h2 className="max-w-xl text-4xl font-bold leading-tight">Why organizations choose Focus Group</h2><p className="max-w-md text-slate-600">A conglomerate of five specialist ICT businesses, unified under one quality system — so you get depth, not just breadth.</p></div></Reveal>
-  <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{site.why.map((w,i)=>(<Reveal key={w.title} delay={i*.09}><article className="card h-full p-6"><p className="font-display text-sm font-bold text-[#010ed0]">0{i+1}</p><h3 className="mt-3 text-lg font-bold">{w.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{w.desc}</p></article></Reveal>))}</div></div></section>;
+export function Businesses(){
+  return (
+    <section className="py-20 sm:py-24">
+      <div className="container-x">
+        <Reveal>
+          <p className="eyebrow">What we do</p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
+            <h2 className="max-w-2xl text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Our businesses</h2>
+            <p className="max-w-md text-[15px] leading-relaxed text-slate-600">Five specialist companies covering infrastructure, connectivity, software and services — together an end-to-end ICT partner.</p>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {site.businesses.map((b,i)=>(
+            <Reveal key={b.slug} delay={i*.06}>
+              <Link href={`/businesses/${b.slug}`} className="card group flex h-full flex-col overflow-hidden">
+                <div className="flex h-24 items-center justify-center border-b border-slate-100 bg-slate-50/70 px-6">
+                  <Image src={b.logo} alt={b.name} width={220} height={56} className="max-h-10 w-auto object-contain"/>
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{b.theme}</p>
+                  <h3 className="mt-2 font-display text-lg font-bold">{b.name}</h3>
+                  <p className="mt-2 flex-1 text-[14px] leading-relaxed text-slate-600">{b.desc}</p>
+                  <span className="mt-5 text-[13px] font-bold text-[#010ed0]">Learn more →</span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+          <Reveal delay={.3}>
+            <Link href="/businesses" className="group flex h-full min-h-[240px] flex-col justify-between rounded-2xl border border-[#071033] bg-[#071033] p-6 text-white transition hover:bg-[#0b1740]">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#8fa0ff]">The group</p>
+                <h3 className="mt-2 font-display text-lg font-bold">See all five businesses</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/65">One ISO 9001:2015 quality system across every company.</p>
+              </div>
+              <span className="mt-5 text-[13px] font-bold text-white">Explore the group →</span>
+            </Link>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export function Businesses(){
-  return <section className="py-20"><div className="container-x"><Reveal><p className="eyebrow">What we do</p><h2 className="mt-3 text-4xl font-bold">Our Businesses</h2><p className="mt-3 max-w-2xl text-slate-600">Five businesses covering infrastructure, connectivity, software and services — each a specialist, together an end-to-end partner.</p></Reveal>
-  <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{site.businesses.map((b,i)=>(<Reveal key={b.slug} delay={i*.07}><Link href={`/businesses/${b.slug}`} className="card group flex h-full flex-col p-7"><p className="text-xs font-bold tracking-[.15em] uppercase text-slate-400">{b.theme}</p><h3 className="mt-3 font-display text-2xl font-bold group-hover:text-[#010ed0] transition">{b.name}</h3><p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{b.desc}</p><p className="mt-6 text-sm font-bold text-[#010ed0]">Learn more →</p></Link></Reveal>))}
-  <Reveal delay={.35}><div className="flex h-full flex-col justify-between rounded-2xl bg-[#071033] p-7 text-white"><div><h3 className="font-display text-2xl font-bold">Five businesses. One focus.</h3><p className="mt-3 text-sm leading-relaxed text-white/70">Infrastructure, connectivity, software and services — under one ISO 9001:2015 quality system.</p></div><Link href="/contact" className="btn mt-6 justify-center bg-white text-[#071033] hover:bg-slate-100">Talk to our team</Link></div></Reveal></div></div></section>;
+export function Why(){
+  return (
+    <section className="border-y border-slate-100 bg-slate-50/60 py-20 sm:py-24">
+      <div className="container-x">
+        <Reveal>
+          <p className="eyebrow">Who we are</p>
+          <h2 className="mt-3 max-w-2xl text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Why organisations choose Focus Group</h2>
+        </Reveal>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {site.why.map((w,i)=>(
+            <Reveal key={w.title} delay={i*.07}>
+              <article className="card h-full p-6">
+                <p className="font-display text-xs font-bold text-[#010ed0]">0{i+1}</p>
+                <h3 className="mt-3 font-display text-base font-bold">{w.title}</h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">{w.desc}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function Services(){
-  return <section className="bg-[#071033] py-20 text-white"><div className="container-x"><Reveal><p className="eyebrow !text-[#8fa0ff]">Services</p><h2 className="mt-3 text-4xl font-bold">Services we render</h2></Reveal>
-  <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{site.services.map((s,i)=>(<Reveal key={s.slug} delay={i*.06}><Link href={`/services/${s.slug}`} className="group block rounded-2xl border border-white/10 bg-white/[.04] p-6 transition hover:bg-white/[.08]"><p className="text-xs font-bold text-white/40">0{i+1}</p><h3 className="mt-2 text-lg font-bold">{s.name}</h3><p className="mt-2 text-sm text-white/65">{s.desc}</p><p className="mt-4 text-sm font-bold text-[#8fa0ff]">Explore →</p></Link></Reveal>))}</div>
-  <Reveal delay={.2}><div className="mt-10 grid gap-5 lg:grid-cols-2"><div className="rounded-2xl bg-[#010ed0] p-8"><p className="text-xs font-bold tracking-[.15em] uppercase text-white/60">Recognition</p><h3 className="mt-3 font-display text-2xl font-bold">Organizations recognized our work.</h3><p className="mt-2 text-white/85">{site.award}</p><Link href="/clients" className="btn mt-6 bg-white !py-2.5 text-sm text-[#071033]">View Clients & Partners</Link></div>
-  <div className="rounded-2xl border border-white/10 bg-white/[.04] p-8"><p className="text-xs font-bold tracking-[.15em] uppercase text-white/50">Careers</p><h3 className="mt-3 font-display text-2xl font-bold">Grow your future with Focus Group</h3><p className="mt-2 text-white/65">Join ICT teams in Lagos, Abuja and Rivers.</p><Link href="/careers" className="btn btn-primary mt-6 !py-2.5 text-sm">View open positions</Link></div></div></Reveal></div></section>;
+  return (
+    <section className="bg-[#071033] py-20 text-white sm:py-24">
+      <div className="container-x">
+        <Reveal>
+          <p className="eyebrow !text-[#8fa0ff]">Capabilities</p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
+            <h2 className="text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Services we render</h2>
+            <Link href="/faq" className="text-[13px] font-bold text-[#8fa0ff] hover:text-white">Read the FAQs →</Link>
+          </div>
+        </Reveal>
+        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+          {site.services.map((s,i)=>(
+            <Reveal key={s.slug} delay={i*.05}>
+              <Link href={`/services/${s.slug}`} className="group flex h-full flex-col bg-[#071033] p-7 transition hover:bg-[#0b1740]">
+                <p className="text-[10px] font-bold tracking-[.14em] text-white/35">0{i+1}</p>
+                <h3 className="mt-3 font-display text-lg font-bold">{s.name}</h3>
+                <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-white/60">{s.desc}</p>
+                <span className="mt-5 text-[13px] font-bold text-[#8fa0ff] group-hover:text-white">Explore →</span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Leadership(){
+  return (
+    <section className="py-20 sm:py-24">
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl bg-slate-100">
+            <Image src={site.ceo.photo} alt={site.ceo.name} width={820} height={1024} className="aspect-[4/5] w-full object-cover object-top"/>
+          </div>
+        </Reveal>
+        <Reveal delay={.12}>
+          <p className="eyebrow">Leadership</p>
+          <blockquote className="mt-4 font-display text-[clamp(1.35rem,2.3vw,1.85rem)] font-semibold leading-snug text-[#071033]">
+            “Over the past years of our conglomerated business, Focus Group has made several landmarks.”
+          </blockquote>
+          <div className="mt-6">
+            <p className="font-display text-base font-bold">{site.ceo.name}</p>
+            <p className="text-sm text-slate-500">{site.ceo.title}</p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[.14em] text-emerald-700">Recognition</p>
+              <p className="mt-1.5 text-[13.5px] font-semibold leading-snug text-emerald-900">{site.award}</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[.14em] text-slate-400">Quality</p>
+              <p className="mt-1.5 text-[13.5px] font-semibold leading-snug text-[#071033]">ISO 9001:2015 certified quality management system</p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 
 export function Process(){
-  const steps=[["Discover","We assess your current IT, risks and goals."],["Design","We architect a scalable, secure solution."],["Deploy","We implement with minimal disruption."],["Support","We manage, monitor and improve continuously."]];
-  return <section className="py-20"><div className="container-x"><Reveal><p className="eyebrow">How we work</p><h2 className="mt-3 text-4xl font-bold">A proven delivery process</h2></Reveal><div className="mt-10 grid gap-5 md:grid-cols-4">{steps.map((s,i)=>(<Reveal key={s[0]} delay={i*.1}><div className="card p-6"><p className="font-display text-4xl font-bold text-slate-200">0{i+1}</p><h3 className="mt-3 font-bold">{s[0]}</h3><p className="mt-2 text-sm text-slate-600">{s[1]}</p></div></Reveal>))}</div></div></section>;
+  const steps=[
+    ["Discover","We assess your current infrastructure, risks and business goals."],
+    ["Design","We architect a scalable, secure solution around your constraints."],
+    ["Deploy","We implement with minimal disruption to your operations."],
+    ["Support","We monitor, manage and improve continuously."],
+  ];
+  return (
+    <section className="border-y border-slate-100 bg-slate-50/60 py-20 sm:py-24">
+      <div className="container-x">
+        <Reveal>
+          <p className="eyebrow">How we work</p>
+          <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">A proven delivery process</h2>
+        </Reveal>
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s,i)=>(
+            <Reveal key={s[0]} delay={i*.07}>
+              <div className="card h-full p-6">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#010ed0] text-xs font-bold text-white">{i+1}</span>
+                  <h3 className="font-display text-base font-bold">{s[0]}</h3>
+                </div>
+                <p className="mt-3 text-[13.5px] leading-relaxed text-slate-600">{s[1]}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export function Testimonial(){
-  return <section className="bg-slate-50 py-20"><div className="container-x grid gap-10 lg:grid-cols-3"><Reveal><div className="rounded-2xl border bg-white p-8"><p className="text-4xl text-[#010ed0]">“</p><p className="mt-2 text-lg leading-relaxed text-slate-700">Focus Group has made several landmark strides as a conglomerated business — delivering quality ICT products and services in accordance with ISO 9001:2015.</p><p className="mt-6 font-bold">{site.ceo.name}</p><p className="text-sm text-slate-500">{site.ceo.title}</p></div></Reveal><div className="lg:col-span-2 grid gap-5 sm:grid-cols-2">{site.offices.map(o=>(<Reveal key={o.name} delay={.1}><div className="card h-full p-6"><p className="text-xs font-bold tracking-[.15em] uppercase text-[#010ed0]">{o.name}</p>{o.lines.map(l=><p key={l} className="mt-1 text-sm text-slate-600">{l}</p>)}</div></Reveal>))}<Reveal delay={.15}><div className="card flex h-full flex-col justify-center bg-[#071033] !border-[#071033] p-6 text-white"><p className="font-display text-xl font-bold">Partnering for the future</p><p className="mt-2 text-sm text-white/65">We work with major technology suppliers to develop first-class solutions.</p></div></Reveal></div></div></section>;
+export function Coverage(){
+  return (
+    <section className="py-20 sm:py-24">
+      <div className="container-x">
+        <Reveal>
+          <p className="eyebrow">Where we are</p>
+          <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Three offices. National coverage.</h2>
+        </Reveal>
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {site.offices.map((o,i)=>(
+            <Reveal key={o.name} delay={i*.07}>
+              <div className="card h-full p-6">
+                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{o.name}</p>
+                {o.lines.map(l=><p key={l} className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{l}</p>)}
+                {"phone" in o && o.phone ? <p className="mt-4 text-[13px] font-semibold text-[#071033]">T: {o.phone}</p> : null}
+                {"email" in o && o.email ? <p className="mt-4 text-[13px] font-semibold text-[#071033]">E: {o.email}</p> : null}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function Faq(){
   const [open,setOpen]=useState(0);
-  return <section className="py-20"><div className="container-x max-w-4xl"><Reveal><p className="eyebrow text-center">FAQ</p><h2 className="mt-3 text-center text-4xl font-bold">Frequently Asked Questions</h2><p className="mt-3 text-center text-slate-600">Quick answers about our products and services.</p></Reveal><div className="mt-10 space-y-3">{site.faqs.map((f,i)=>(<Reveal key={f.q} delay={i*.05}><div className="card overflow-hidden !rounded-xl"><button onClick={()=>setOpen(open===i?-1:i)} className="flex w-full items-center justify-between p-5 text-left font-semibold">{f.q}<span className="ml-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#010ed0]">{open===i?"−":"+"}</span></button><AnimatePresence initial={false}>{open===i&&<motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.3}}><p className="px-5 pb-5 text-sm leading-relaxed text-slate-600">{f.a}</p></motion.div>}</AnimatePresence></div></Reveal>))}</div></div></section>;
+  return (
+    <section className="border-t border-slate-100 py-20 sm:py-24">
+      <div className="container-x max-w-3xl">
+        <Reveal>
+          <p className="eyebrow text-center">FAQ</p>
+          <h2 className="mt-3 text-center text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Frequently asked questions</h2>
+          <p className="mt-3 text-center text-[15px] text-slate-600">Quick answers about our products and services.</p>
+        </Reveal>
+        <div className="mt-10 space-y-3">
+          {site.faqs.map((f,i)=>(
+            <Reveal key={f.q} delay={i*.04}>
+              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} className="flex w-full items-center justify-between gap-4 p-5 text-left text-[15px] font-semibold">
+                  {f.q}
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#010ed0]">{open===i?"−":"+"}</span>
+                </button>
+                <AnimatePresence initial={false}>
+                  {open===i && (
+                    <motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.28}}>
+                      <p className="px-5 pb-5 text-[14px] leading-relaxed text-slate-600">{f.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export function CTA(){
-  return <section className="container-x pb-20"><Reveal><div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#010ed0] p-8 text-white md:p-12 lg:flex-row lg:items-center"><div><h2 className="font-display text-3xl font-bold md:text-4xl">Ready to simplify your IT?</h2><p className="mt-2 text-white/80">Talk to a Focus Group specialist today — response within one business day.</p></div><div className="flex flex-wrap gap-3"><Link href="/contact" className="btn bg-white text-[#010ed0] hover:bg-slate-100">Schedule Consultation</Link><a href="tel:+2349034922433" className="btn border border-white/40 text-white hover:bg-white/10">Call {site.phoneDisplay}</a></div></div></Reveal></section>;
+  return (
+    <section className="container-x pb-20">
+      <Reveal>
+        <div className="relative overflow-hidden rounded-3xl bg-[#010ed0] px-7 py-10 text-white sm:px-10 sm:py-12">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10"/>
+          <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+            <div>
+              <h2 className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-bold leading-tight">Ready to simplify your IT?</h2>
+              <p className="mt-2 max-w-xl text-[15px] text-white/80">Talk to a Focus Group specialist. We respond within one business day.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="btn bg-white text-[#010ed0] hover:bg-slate-100">Schedule a consultation</Link>
+              <a href={site.phoneHref} className="btn border border-white/40 text-white hover:bg-white/10">{site.phoneDisplay}</a>
+            </div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
 }
 
 export function ContactForm(){
   const [sent,setSent]=useState(false);
-  if(sent) return <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center"><p className="text-3xl font-bold text-emerald-700">✓ Enquiry received</p><p className="mt-2 text-sm text-slate-600">Focus Group will contact you shortly.</p></div>;
-  return <form className="grid gap-4 rounded-2xl border bg-white p-6 shadow-sm" onSubmit={e=>{e.preventDefault(); setSent(true);}}><label className="text-sm font-semibold">Name<input required className="mt-1 w-full rounded-xl border p-3 outline-none focus:border-[#010ed0]" placeholder="Your name"/></label><label className="text-sm font-semibold">Email<input required type="email" className="mt-1 w-full rounded-xl border p-3 outline-none focus:border-[#010ed0]" placeholder="you@company.com"/></label><label className="text-sm font-semibold">Company<input className="mt-1 w-full rounded-xl border p-3 outline-none focus:border-[#010ed0]" placeholder="Company (optional)"/></label><label className="text-sm font-semibold">Message<textarea required className="mt-1 w-full rounded-xl border p-3 outline-none focus:border-[#010ed0]" rows={4} placeholder="Tell us about your ICT challenge"/></label><button className="btn btn-primary justify-center">Send enquiry</button></form>;
+  if(sent) return (
+    <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
+      <p className="font-display text-lg font-bold text-emerald-800">Enquiry received</p>
+      <p className="mt-2 text-sm text-emerald-700">A Focus Group specialist will contact you within one business day.</p>
+    </div>
+  );
+  return (
+    <form className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onSubmit={e=>{e.preventDefault(); setSent(true);}}>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="text-[13px] font-semibold">Name<input required className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Your name"/></label>
+        <label className="text-[13px] font-semibold">Email<input required type="email" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="you@company.com"/></label>
+      </div>
+      <label className="text-[13px] font-semibold">Company<input className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Company (optional)"/></label>
+      <label className="text-[13px] font-semibold">Message<textarea required rows={4} className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Tell us about your ICT challenge"/></label>
+      <button className="btn btn-primary" type="submit">Send enquiry</button>
+    </form>
+  );
 }

@@ -8,13 +8,13 @@ export const site = {
   email: "info@focusgroupng.com",
   website: "https://www.focusgroupng.net",
   qms: "Focus Group delivers quality ICT products and services in accordance with ISO 9001:2015 standards and all applicable laws or regulations, ensuring continuous improvement and customer satisfaction.",
-  ceo: { name: "Oladipo Raji", title: "President / CEO, Focus Group Limited" },
+  ceo: { name: "Oladipo Raji", title: "President / CEO, Focus Group Limited", photo: "/ceo.jpg" },
   award: "Nigeria's Best Visionary ICT Solutions Service Provider of the Year 2024",
-  stats: [
-    { label: "Annual Turnover", value: "₦0B+", suffix: "billion+" },
-    { label: "States Coverage", value: "36+FCT", suffix: "+FCT" },
-    { label: "Customers", value: "500+", suffix: "+" },
-    { label: "Partners", value: "120+", suffix: "+" },
+  proof: [
+    { value: "5", label: "Specialist businesses" },
+    { value: "3", label: "Offices nationwide" },
+    { value: "36+FCT", label: "States coverage" },
+    { value: "ISO 9001:2015", label: "Certified QMS" },
   ],
   offices: [
     { name: "Head Office", lines: ["Block 75 Plot 15, Ichie Mike Ejezie", "Off Fola Osibo, Lekki Phase 1, Lagos, Nigeria"], phone: "+234 903 492 2433" },
@@ -22,11 +22,11 @@ export const site = {
     { name: "Southern Office", lines: ["No.2 Boniface Close, Jabez Close,", "Off St. Johns, Ohia Akwu-Achi, Obia/Akpor LGA, Rivers"] },
   ],
   businesses: [
-    { slug: "infrafocus", name: "InfraFocus", desc: "Free up your internal resources — we handle day-to-day support, management and monitoring of your IT infrastructure.", theme: "Infrastructure, networks & managed support" },
-    { slug: "softfocus", name: "SoftFocus", desc: "Web development services to establish an impactful online presence and reach your target audience effectively.", theme: "Software, web & digital platforms" },
-    { slug: "smartfocus", name: "SmartFocus", desc: "Our experts identify vulnerabilities, assess risks and implement robust security measures to safeguard your systems and data.", theme: "Cybersecurity & risk" },
-    { slug: "connectfocus", name: "ConnectFocus", desc: "Connectivity, cloud and network solutions that keep your business connected — cloud, virtualization and network infrastructure.", theme: "Connectivity, cloud & networks" },
-    { slug: "softsolutions", name: "SoftSolutions Concept", desc: "Custom mobile apps that align with your brand and goals, across various mobile platforms.", theme: "Mobile apps & bespoke software" },
+    { slug: "infrafocus", name: "InfraFocus", logo: "/brands/infrafocus.png", theme: "Infrastructure & managed support", desc: "Free up your internal resources — we handle day-to-day support services, management and monitoring of your IT." },
+    { slug: "softfocus", name: "SoftFocus", logo: "/brands/softfocus.png", theme: "Software & digital platforms", desc: "Web development services that help you establish an impactful online presence and reach your target audience effectively." },
+    { slug: "smartfocus", name: "SmartFocus", logo: "/brands/smartfocus.png", theme: "Cybersecurity & risk", desc: "Our experts identify vulnerabilities, assess risks and implement robust security measures to safeguard your systems and data." },
+    { slug: "connectfocus", name: "ConnectFocus", logo: "/brands/connectfocus.png", theme: "Connectivity, cloud & networks", desc: "Connectivity, cloud and virtualization solutions that keep your business connected, secure and always available." },
+    { slug: "softsolutions", name: "SoftSolutions Concept", logo: "/brands/softsolutions.png", theme: "Mobile apps & bespoke software", desc: "Custom mobile applications that align with your brand and goals, across a range of mobile platforms." },
   ],
   services: [
     { slug: "managed-services", name: "Managed Services", desc: "End-to-end IT operations, monitoring and support." },
@@ -38,14 +38,14 @@ export const site = {
   ],
   why: [
     { title: "Cost-effectiveness", desc: "Affordable IT solutions that help you reduce costs and improve your bottom line." },
-    { title: "Innovative Technology", desc: "Up-to-date with the latest technology trends — innovative solutions that keep you ahead of the competition." },
-    { title: "Industry Expertise", desc: "Tailored solutions for healthcare, finance, manufacturing and more — built around your unique needs." },
-    { title: "Scalability", desc: "Our solutions are scalable and can grow with your business, ensuring the most value from your investment." },
+    { title: "Innovative Technology", desc: "We stay up to date with the latest technology trends and offer solutions that keep you ahead of the competition." },
+    { title: "Industry Expertise", desc: "We specialise in healthcare, finance, manufacturing and more, with solutions tailored to your unique needs." },
+    { title: "Scalability", desc: "Our solutions grow with your business, ensuring you get the most value out of your investment." },
   ],
   faqs: [
     { q: "What services does Focus Group provide?", a: "Managed services, security, infrastructure, automation, software and bespoke ICT solutions across our five businesses: InfraFocus, SoftFocus, SmartFocus, ConnectFocus and SoftSolutions Concept." },
-    { q: "Where is Focus Group located?", a: "Head Office in Lekki Phase 1, Lagos, with Northern (Wuse 2, Abuja) and Southern (Rivers) offices." },
-    { q: "How do I contact support?", a: "Client Support via +234 903 492 2433 or info@focusgroupng.com, or use our Contact page to schedule a consultation." },
-    { q: "Is Focus Group ISO certified?", a: "Yes — our QMS policy aligns with ISO 9001:2015 standards for quality ICT products and services." },
+    { q: "Where is Focus Group located?", a: "Our head office is in Lekki Phase 1, Lagos, with a Northern office in Wuse 2, Abuja, and a Southern office in Rivers State." },
+    { q: "How do I contact support?", a: "Call +234 903 492 2433, email info@focusgroupng.com, or use the Contact page to schedule a consultation with a specialist." },
+    { q: "Is Focus Group ISO certified?", a: "Yes. Our QMS policy aligns with ISO 9001:2015 standards for quality ICT products and services, with continuous improvement and customer satisfaction as core commitments." },
   ],
 } as const;
