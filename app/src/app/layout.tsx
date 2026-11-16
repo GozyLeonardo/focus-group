@@ -23,5 +23,21 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }){
-  return <html lang="en" className={`${inter.variable} ${display.variable}`}><body><Preloader/><RoutePreloader/><Header/>{children}<Footer/></body></html>;
+  return (
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
+      <body>
+        <noscript>
+          <style>{`
+            [style*="opacity:0"], [style*="opacity: 0"] { opacity: 1 !important; transform: none !important; }
+            .preloader { display: none !important; }
+          `}</style>
+        </noscript>
+        <Preloader/>
+        <RoutePreloader/>
+        <Header/>
+        {children}
+        <Footer/>
+      </body>
+    </html>
+  );
 }

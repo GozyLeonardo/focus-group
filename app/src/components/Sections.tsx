@@ -12,36 +12,36 @@ export function Hero(){
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_80%_-10%,#eef1ff_0%,transparent_60%)]" />
       <div className="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
         <div>
-          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.5}} className="flex flex-wrap items-center gap-2.5">
+          <div className="hero-rise hero-rise-1 flex flex-wrap items-center gap-2.5">
             <span className="rounded-full border border-[#d9e0ff] bg-[#f4f6ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#010ed0]">ISO 9001:2015 CERTIFIED</span>
             <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">RC 1511690</span>
             <LiveBadge/>
-          </motion.div>
+          </div>
 
-          <motion.h1 initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{delay:.08,duration:.7}} className="mt-6 text-[clamp(2.5rem,5vw,3.9rem)] font-bold leading-[1.04]">
+          <h1 className="hero-rise hero-rise-2 mt-6 text-[clamp(2.5rem,5vw,3.9rem)] font-bold leading-[1.04]">
             Simplifying IT<br/>for a <span className="text-[#010ed0]">complex world.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.22}} className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate-600">
+          <p className="hero-rise hero-rise-3 mt-6 max-w-xl text-[17px] leading-relaxed text-slate-600">
             {site.description}
-          </motion.p>
+          </p>
 
-          <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.34}} className="mt-8 flex flex-wrap gap-3">
+          <div className="hero-rise hero-rise-4 mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className="btn btn-primary">Schedule a consultation</Link>
             <Link href="/businesses" className="btn btn-outline">Explore our businesses</Link>
-          </motion.div>
+          </div>
 
-          <motion.dl initial={{opacity:0}} animate={{opacity:1}} transition={{delay:.5}} className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4">
+          <dl className="hero-rise hero-rise-5 mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4">
             {site.proof.map(p=>(
               <div key={p.label}>
                 <dt className={`font-display font-bold leading-none text-[#071033] ${p.value.length > 6 ? "text-[1.05rem]" : "text-[1.6rem]"}`}>{p.value}</dt>
                 <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[.1em] text-slate-500">{p.label}</dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
 
-        <motion.div initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} transition={{delay:.18,duration:.75}} className="relative">
+        <div className="hero-scale relative">
           <div className="rounded-3xl border border-[#2233ff] bg-gradient-to-br from-[#010ed0] via-[#0a17e6] to-[#2233ff] p-6 shadow-[0_30px_70px_-30px_rgba(1,14,208,.55)] sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -54,11 +54,11 @@ export function Hero(){
             <div className="mt-6 grid grid-cols-2 gap-3">
               {site.businesses.slice(0,4).map(b=>(
                 <div key={b.slug} className="flex h-20 items-center justify-center rounded-xl bg-white px-3 shadow-lg ring-1 ring-white/40">
-                  <Image src={b.logo} alt={b.name} width={220} height={56} className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
+                  <Image src={b.logo} alt={b.name} width={220} height={56} priority className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
                 </div>
               ))}
               <div className="col-span-2 flex h-20 items-center justify-between rounded-xl bg-white px-4 shadow-lg ring-1 ring-white/40">
-                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={220} height={56} className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
+                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={220} height={56} priority className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">+ Group services</span>
               </div>
             </div>
@@ -76,7 +76,7 @@ export function Hero(){
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
       <Marquee items={["InfraFocus","SoftFocus","SmartFocus","ConnectFocus","SoftSolutions","Managed Services","Cybersecurity","Automation"]}/>
     </section>

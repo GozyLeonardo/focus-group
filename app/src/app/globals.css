@@ -81,6 +81,43 @@ h1, h2, h3, .font-display {
   50% { transform: translateY(-10px); }
 }
 
+/* Initial preloader — CSS-only so it starts on first paint, not after hydration */
+.preloader {
+  animation: preloader-out 0.4s ease 1.05s forwards;
+}
+.preloader-bar {
+  width: 0%;
+  animation: preloader-fill 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes preloader-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@keyframes preloader-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Above-the-fold entrance — CSS so the hero is never invisible waiting for JS */
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-rise-1 { animation-delay: 0.04s; }
+.hero-rise-2 { animation-delay: 0.10s; }
+.hero-rise-3 { animation-delay: 0.20s; }
+.hero-rise-4 { animation-delay: 0.30s; }
+.hero-rise-5 { animation-delay: 0.42s; }
+.hero-scale {
+  animation: hero-scale 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-scale {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
 .marquee-track { animation: marquee 30s linear infinite; }
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -93,5 +130,8 @@ h1, h2, h3, .font-display {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .preloader, .preloader-bar, .hero-rise, .hero-scale {
+    animation-delay: 0s !important;
   }
 }
