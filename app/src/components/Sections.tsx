@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
-import { Reveal, Marquee, LiveBadge } from "./Motion";
+import { Reveal, Marquee } from "./Motion";
 import FaqList from "./FaqList";
 
 export function Hero(){
@@ -15,7 +15,7 @@ export function Hero(){
           <div className="hero-rise hero-rise-1 flex flex-wrap items-center gap-2.5">
             <span className="rounded-full border border-[#d9e0ff] bg-[#f4f6ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#010ed0]">ISO 9001:2015 CERTIFIED</span>
             <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">RC 1511690</span>
-            <LiveBadge/>
+            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">Nationwide coverage</span>
           </div>
 
           <h1 className="hero-rise hero-rise-2 mt-6 text-[clamp(2.5rem,5vw,3.9rem)] font-bold leading-[1.04]">
