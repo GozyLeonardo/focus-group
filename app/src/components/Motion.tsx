@@ -2,13 +2,71 @@
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
+/**
+ * Scroll reveal that cannot leave content invisible.
+ *
+ * The obvious implementation — reveal on intersection, once — has a failure
+ * mode: if an element is scrolled past before the observer gets a chance to
+ * fire (fast flick, or hydration landing late on a slow connection), the
+ * intersection has already happened and will never happen again, so the
+ * content stays at opacity 0 permanently.
+ *
+ * So we drive the trigger ourselves: on every animation frame that follows a
+ * scroll we check whether the element's top has reached the fold. Anything at
+ * or above the fold is revealed, which includes anything already scrolled
+ * past. There is no path that leaves content hidden.
+ */
 export function Reveal({children, delay=0, y=22}:{children:React.ReactNode, delay?:number, y?:number}){
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  const [instant, setInstant] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    // Honour the reader's motion preference: reveal instantly, no movement.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInstant(true);
+      setShown(true);
+      return;
+    }
+
+    let raf = 0;
+    let done = false;
+
+    const check = () => {
+      raf = 0;
+      if (done) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        done = true;
+        setShown(true);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <motion.div
-      initial={{opacity:0, y}}
-      whileInView={{opacity:1, y:0}}
-      viewport={{once:true, amount:0.05}}
-      transition={{duration:.6, delay, ease:[.22,1,.36,1]}}
+      ref={ref}
+      data-reveal=""
+      data-reveal-state={shown ? "shown" : "pending"}
+      initial={{ opacity: 0, y }}
+      animate={shown ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+      transition={{ duration: instant ? 0 : shown ? .6 : 0, delay: shown && !instant ? delay : 0, ease: [.22, 1, .36, 1] }}
     >
       {children}
     </motion.div>
