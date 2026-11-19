@@ -3,7 +3,10 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/Motion";
 
-export const metadata = { title: "Our Solutions | Focus Group" };
+export const metadata = {
+  title: "Our Services | Focus Group",
+  description: "Managed services, cybersecurity, infrastructure, automation, software and bespoke ICT solutions — delivered to ISO 9001:2015 standards across Nigeria.",
+};
 
 export default function ServicesPage(){
   return (
@@ -11,9 +14,9 @@ export default function ServicesPage(){
       <section className="border-b border-slate-100 bg-[#071033] py-16 text-white sm:py-20">
         <div className="container-x">
           <p className="eyebrow !text-[#8fa0ff]">Capabilities</p>
-          <h1 className="mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight">Services we render</h1>
+          <h1 className="mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight">What we deliver</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70">
-            From managed services to bespoke software — delivered to ISO 9001:2015 standards across Lagos, Abuja and Rivers State.
+            Six disciplines, one delivery standard. Every service is run by the specialist business that knows it best — and backed by the group&apos;s ISO 9001:2015 quality system.
           </p>
         </div>
       </section>

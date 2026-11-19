@@ -3,7 +3,10 @@ import Image from "next/image";
 import { site } from "@/data/site";
 import { PageHero, PageCTA } from "@/components/PageParts";
 
-export const metadata = { title: "About Us | Focus Group" };
+export const metadata = {
+  title: "About Us | Focus Group",
+  description: "Five specialist ICT companies under one ISO 9001:2015 quality system, with offices in Lagos, Abuja and Rivers State.",
+};
 
 export default function About(){
   return (

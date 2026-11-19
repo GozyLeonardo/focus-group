@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { Reveal, Marquee, LiveBadge } from "./Motion";
+import FaqList from "./FaqList";
 
 export function Hero(){
   return (
@@ -54,11 +54,11 @@ export function Hero(){
             <div className="mt-6 grid grid-cols-2 gap-3">
               {site.businesses.slice(0,4).map(b=>(
                 <div key={b.slug} className="flex h-20 items-center justify-center rounded-xl bg-white px-3 shadow-lg ring-1 ring-white/40">
-                  <Image src={b.logo} alt={b.name} width={220} height={56} priority className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
+                  <Image src={b.logo} alt={b.name} width={220} height={56} priority className="max-h-12 w-auto object-contain"/>
                 </div>
               ))}
               <div className="col-span-2 flex h-20 items-center justify-between rounded-xl bg-white px-4 shadow-lg ring-1 ring-white/40">
-                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={220} height={56} priority className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
+                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={220} height={56} priority className="max-h-12 w-auto object-contain"/>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">+ Group services</span>
               </div>
             </div>
@@ -100,7 +100,7 @@ export function Businesses(){
             <Reveal key={b.slug} delay={i*.06}>
               <Link href={`/businesses/${b.slug}`} className="card group flex h-full flex-col overflow-hidden">
                 <div className="flex h-28 items-center justify-center border-b border-slate-100 bg-white px-6">
-                  <Image src={b.logo} alt={b.name} width={260} height={70} className="max-h-12 w-auto object-contain saturate-150 contrast-125"/>
+                  <Image src={b.logo} alt={b.name} width={260} height={70} className="max-h-12 w-auto object-contain"/>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{b.theme}</p>
@@ -158,7 +158,7 @@ export function Services(){
         <Reveal>
           <p className="eyebrow !text-[#8fa0ff]">Capabilities</p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
-            <h2 className="text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Services we render</h2>
+            <h2 className="text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">What we deliver</h2>
             <Link href="/faq" className="text-[13px] font-bold text-[#8fa0ff] hover:text-white">Read the FAQs →</Link>
           </div>
         </Reveal>
@@ -270,34 +270,19 @@ export function Coverage(){
   );
 }
 
-export function Faq(){
-  const [open,setOpen]=useState(0);
+export function Faq({ searchable = false, showHeading = true }: { searchable?: boolean; showHeading?: boolean }){
   return (
     <section className="border-t border-slate-100 py-20 sm:py-24">
       <div className="container-x max-w-3xl">
-        <Reveal>
-          <p className="eyebrow text-center">FAQ</p>
-          <h2 className="mt-3 text-center text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Frequently asked questions</h2>
-          <p className="mt-3 text-center text-[15px] text-slate-600">Quick answers about our products and services.</p>
-        </Reveal>
-        <div className="mt-10 space-y-3">
-          {site.faqs.map((f,i)=>(
-            <Reveal key={f.q} delay={i*.04}>
-              <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-                <button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} className="flex w-full items-center justify-between gap-4 p-5 text-left text-[15px] font-semibold">
-                  {f.q}
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[#010ed0]">{open===i?"−":"+"}</span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {open===i && (
-                    <motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:.28}}>
-                      <p className="px-5 pb-5 text-[14px] leading-relaxed text-slate-600">{f.a}</p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </Reveal>
-          ))}
+        {showHeading && (
+          <Reveal>
+            <p className="eyebrow text-center">FAQ</p>
+            <h2 className="mt-3 text-center text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">Frequently asked questions</h2>
+            <p className="mt-3 text-center text-[15px] text-slate-600">Quick answers about our products, services and support.</p>
+          </Reveal>
+        )}
+        <div className={showHeading ? "mt-10" : ""}>
+          <FaqList searchable={searchable}/>
         </div>
       </div>
     </section>
@@ -326,24 +311,55 @@ export function CTA(){
   );
 }
 
+type FieldErrors = { name?: string; email?: string; message?: string };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function ContactForm(){
   const [status, setStatus] = useState<"idle"|"sending"|"sent"|"manual"|"error">("idle");
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [mailto, setMailto] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+
+  // Move focus to the result panel so screen readers announce the outcome.
+  useEffect(() => {
+    if (status === "sent" || status === "manual" || status === "error") resultRef.current?.focus();
+  }, [status]);
+
+  function clearError(field: keyof FieldErrors){
+    setErrors(prev => (prev[field] ? { ...prev, [field]: undefined } : prev));
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>){
     e.preventDefault();
     if (status === "sending") return;
-    setStatus("sending");
-    setError("");
 
     const form = new FormData(e.currentTarget);
     const payload = {
-      name: String(form.get("name") ?? ""),
-      email: String(form.get("email") ?? ""),
-      company: String(form.get("company") ?? ""),
-      message: String(form.get("message") ?? ""),
+      name: String(form.get("name") ?? "").trim(),
+      email: String(form.get("email") ?? "").trim(),
+      company: String(form.get("company") ?? "").trim(),
+      message: String(form.get("message") ?? "").trim(),
     };
+
+    // Validate in the browser first — no round-trip just to be told an email is malformed.
+    const next: FieldErrors = {};
+    if (!payload.name) next.name = "Please tell us your name.";
+    if (!payload.email) next.email = "Please add an email address.";
+    else if (!EMAIL_RE.test(payload.email)) next.email = "Please enter a valid email address, like name@company.com.";
+    if (!payload.message) next.message = "Please add a short message so we can route your enquiry.";
+
+    setErrors(next);
+    const firstBad = (Object.keys(next) as (keyof FieldErrors)[]).find(k => next[k]);
+    if (firstBad){
+      (formRef.current?.querySelector(`[name="${firstBad}"]`) as HTMLElement | null)?.focus();
+      return;
+    }
+
+    setStatus("sending");
+    setError("");
 
     try {
       const res = await fetch("/api/contact", {
@@ -370,14 +386,14 @@ export function ContactForm(){
   }
 
   if (status === "sent") return (
-    <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center">
+    <div ref={resultRef} tabIndex={-1} className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center outline-none">
       <p className="font-display text-lg font-bold text-emerald-800">Enquiry received</p>
       <p className="mt-2 text-sm text-emerald-700">A Focus Group specialist will contact you within one business day.</p>
     </div>
   );
 
   if (status === "manual") return (
-    <div className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center">
+    <div ref={resultRef} tabIndex={-1} className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center outline-none">
       <p className="font-display text-lg font-bold text-amber-900">One more step</p>
       <p className="mt-2 text-sm text-amber-800">Your enquiry is ready. Send it from your email app and our team will respond within one business day.</p>
       <a href={mailto} className="btn btn-primary mt-5">Open email and send</a>
@@ -385,15 +401,69 @@ export function ContactForm(){
     </div>
   );
 
+  const inputBase = "mt-1.5 w-full rounded-lg border p-3 text-sm outline-none transition focus:ring-2";
+  const inputOk = "border-slate-300 focus:border-[#010ed0] focus:ring-[#010ed0]/10";
+  const inputBad = "border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10";
+
   return (
-    <form className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onSubmit={handleSubmit} noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-[13px] font-semibold">Name<input name="name" required autoComplete="name" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Your name"/></label>
-        <label className="text-[13px] font-semibold">Email<input name="email" required type="email" autoComplete="email" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="you@company.com"/></label>
+        <label className="block text-[13px] font-semibold">
+          Name *
+          <input
+            name="name"
+            required
+            autoComplete="name"
+            onInput={()=>clearError("name")}
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? "err-name" : undefined}
+            className={`${inputBase} ${errors.name ? inputBad : inputOk}`}
+            placeholder="Your name"
+          />
+          {errors.name && <span id="err-name" className="mt-1 block text-[12px] font-semibold text-red-600">{errors.name}</span>}
+        </label>
+
+        <label className="block text-[13px] font-semibold">
+          Email *
+          <input
+            name="email"
+            required
+            type="email"
+            autoComplete="email"
+            onInput={()=>clearError("email")}
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "err-email" : undefined}
+            className={`${inputBase} ${errors.email ? inputBad : inputOk}`}
+            placeholder="you@company.com"
+          />
+          {errors.email && <span id="err-email" className="mt-1 block text-[12px] font-semibold text-red-600">{errors.email}</span>}
+        </label>
       </div>
-      <label className="text-[13px] font-semibold">Company<input name="company" autoComplete="organization" className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Company (optional)"/></label>
-      <label className="text-[13px] font-semibold">Message<textarea name="message" required rows={4} className="mt-1.5 w-full rounded-lg border border-slate-300 p-3 text-sm outline-none transition focus:border-[#010ed0]" placeholder="Tell us about your ICT challenge"/></label>
-      {status === "error" && <p className="rounded-lg bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700">{error}</p>}
+
+      <label className="block text-[13px] font-semibold">
+        Company
+        <input name="company" autoComplete="organization" className={`${inputBase} ${inputOk}`} placeholder="Company (optional)"/>
+      </label>
+
+      <label className="block text-[13px] font-semibold">
+        Message *
+        <textarea
+          name="message"
+          required
+          rows={4}
+          onInput={()=>clearError("message")}
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? "err-message" : undefined}
+          className={`${inputBase} ${errors.message ? inputBad : inputOk}`}
+          placeholder="Tell us about your ICT challenge"
+        />
+        {errors.message && <span id="err-message" className="mt-1 block text-[12px] font-semibold text-red-600">{errors.message}</span>}
+      </label>
+
+      {status === "error" && (
+        <p ref={resultRef} tabIndex={-1} role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-[13px] font-semibold text-red-700 outline-none">{error}</p>
+      )}
+
       <button className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-60" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send enquiry"}
       </button>

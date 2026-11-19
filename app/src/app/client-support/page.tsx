@@ -3,12 +3,15 @@ import { site } from "@/data/site";
 import { PageHero } from "@/components/PageParts";
 import { ContactForm } from "@/components/Sections";
 
-export const metadata = { title: "Client Support | Focus Group" };
+export const metadata = {
+  title: "Client Support | Focus Group",
+  description: "Support, monitoring and incident response for existing Focus Group clients across Lagos, Abuja and Rivers State.",
+};
 
 export default function Support(){
   return (
     <main>
-      <PageHero eyebrow="Client Support" title="We are here to help." intro="Our managed services team handles day-to-day support, monitoring and incident response."/>
+      <PageHero eyebrow="Client Support" title="We're here to help." intro="Our managed services team handles day-to-day support, monitoring and incident response."/>
 
       <section className="py-16 sm:py-20">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
@@ -31,7 +34,7 @@ export default function Support(){
           </div>
 
           <div>
-            <h2 className="text-[1.35rem] font-bold">Raise a ticket</h2>
+            <h2 className="text-[1.35rem] font-bold">Describe the issue</h2>
             <div className="mt-5"><ContactForm/></div>
           </div>
         </div>

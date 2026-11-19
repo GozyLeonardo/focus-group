@@ -34,9 +34,9 @@ export default async function Svc({ params }: { params: Promise<{ slug: string }
       <section className="py-16 sm:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
           <div>
-            <h2 className="text-[1.35rem] font-bold">What is included</h2>
+            <h2 className="text-[1.35rem] font-bold">What&apos;s included</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-              {s.name} is delivered by the relevant Focus Group business, under one ISO 9001:2015 quality system, with named engineers and clear service expectations.
+              {s.name} is delivered by {s.owner}, the Focus Group business that owns this discipline — under one ISO 9001:2015 quality system, with named engineers and clear service expectations.
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {["Scoping and assessment","Documented design","Implementation plan","Ongoing support"].map(t=>(

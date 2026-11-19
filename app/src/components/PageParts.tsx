@@ -16,13 +16,13 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
 
 export function OfficeCards(){
   return (
-    <div className="grid gap-5 md:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
       {site.offices.map(o=>(
         <div key={o.name} className="rounded-2xl border border-slate-200 bg-white p-6">
           <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{o.name}</p>
-          {o.lines.map(l=><p key={l} className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{l}</p>)}
-          {"phone" in o && o.phone ? <p className="mt-4 text-[13px] font-semibold text-[#071033]">T: {o.phone}</p> : null}
-          {"email" in o && o.email ? <p className="mt-1 text-[13px] font-semibold text-[#071033]">E: {o.email}</p> : null}
+          {o.lines.map(l=><p key={l} className="mt-1.5 break-words text-[13.5px] leading-relaxed text-slate-600">{l}</p>)}
+          {"phone" in o && o.phone ? <p className="mt-4 break-words text-[13px] font-semibold text-[#071033]">T: {o.phone}</p> : null}
+          {"email" in o && o.email ? <p className="mt-1 break-words text-[13px] font-semibold text-[#071033]">E: {o.email}</p> : null}
         </div>
       ))}
     </div>

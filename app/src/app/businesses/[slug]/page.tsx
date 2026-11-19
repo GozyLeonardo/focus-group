@@ -29,7 +29,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
           <Link href="/businesses" className="text-[12px] font-semibold text-white/70 hover:text-white">← All businesses</Link>
           <div className="mt-6 flex flex-wrap items-center gap-6">
             <div className="flex h-24 items-center rounded-2xl bg-white px-6 shadow-2xl ring-4 ring-white/25">
-              <Image src={b.logo} alt={b.name} width={300} height={90} className="max-h-14 w-auto object-contain saturate-150 contrast-125"/>
+              <Image src={b.logo} alt={b.name} width={300} height={90} className="max-h-14 w-auto object-contain"/>
             </div>
             <div>
               <p className="eyebrow !text-white/80">{b.theme}</p>
@@ -42,7 +42,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
       <section className="py-16 sm:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
           <div>
-            <h2 className="text-[1.35rem] font-bold">What this business does</h2>
+            <h2 className="text-[1.35rem] font-bold">What we do</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{b.desc}</p>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
               {b.name} operates as part of Focus Group under one ISO 9001:2015 quality management system, with delivery teams in Lagos, Abuja and Rivers State.
