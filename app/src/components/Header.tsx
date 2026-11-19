@@ -63,7 +63,7 @@ export default function Header(){
       <div className="bg-[#071033] text-white">
         <div className="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2 text-[11.5px]">
           <span className="hidden text-white/70 sm:inline">Enterprise ICT · ISO 9001:2015 · Lagos / Abuja / Rivers</span>
-          <span className="text-white/70 sm:hidden">ISO 9001:2015 · RC 1511690</span>
+          <span className="text-white/70 sm:hidden">Enterprise ICT · Lagos / Abuja / Rivers</span>
           <div className="flex items-center gap-4">
             <LiveBadge/>
             <a href="tel:+2349034922433" className="font-semibold hover:text-white/80">+234 903 492 2433</a>
