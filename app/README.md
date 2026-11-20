@@ -45,18 +45,36 @@ Without a key the form does not pretend to succeed — it hands the user a prefi
 
 ## Brand assets
 
-All in `../graphics/` and copied to `public/`:
+Originals live in `../design/` (see `../design/README.md`); the copies the site serves
+live here in `public/`:
 
-- `focusgroup-logo-web.png` → `public/logo.png` (header, footer, preloader, OG)
-- `ceo.jpg` → `public/ceo.jpg` (Oladipo Raji portrait)
-- `logo-{infrafocus,softfocus,smartfocus,connectfocus,softsolutions}.png` → `public/brands/`
-- `mapbg.png`, `logo-transparent.png`
+- `../design/logos/focusgroup-logo-web.png` → `public/logo.png` (header, footer, preloader, OG)
+- `../design/photography/ceo-oladipo-raji.jpg` → `public/ceo.jpg` (Oladipo Raji portrait)
+- `../design/logos/logo-{infrafocus,softfocus,smartfocus,connectfocus,softsolutions}.png` → `public/brands/`
+- `public/focus-group-intro.mp4` — the client's group introduction film, re-encoded for the
+  web (960×540, audio stripped, faststart, 1.4 MB down from 6 MB), with
+  `public/focus-group-intro-poster.jpg` as its poster frame
 
 ## Design system
 
 - Navy `#071033`, brand blue `#010ed0`, white, slate neutrals
-- `.btn` / `.btn-primary` / `.btn-outline`, `.card`, `.container-x`, `.eyebrow`
-- Reveals animate once on scroll (`framer-motion` `whileInView`)
+- `.btn` / `.btn-primary` / `.btn-outline` / `.btn-onbrand`, `.card`, `.container-x`, `.eyebrow`
+- Tokens in `globals.css` (`--bg`, `--surface`, `--ink`, `--muted`, `--border`, …) with a
+  `.dark` layer that remaps the Tailwind utilities the site uses, so no component needs
+  per-theme variants
+- `.logo-surface` keeps logo tiles white in both themes (the artwork assumes white)
+- Light / dark toggle in the header: system preference first, then `localStorage['fg-theme']`,
+  applied before first paint by an inline script in `layout.tsx` (no flash)
+
+## Animation
+
+- Hero entrance is CSS (`.hero-rise-1..5`, `.hero-scale`) so it runs on first paint
+- Scroll reveals (`Reveal` in `components/Motion.tsx`) use a rAF-throttled fold check
+  against `getBoundingClientRect()` rather than `whileInView`, so content can never be
+  stuck at `opacity: 0` if hydration is late or blocked. State is exposed as
+  `data-reveal-state` for testing.
+- Preloader is CSS-only: bar fill plus a 1.05s fade-out, impossible to get stuck
+- `prefers-reduced-motion` collapses every animation and transition
 
 ## Run
 

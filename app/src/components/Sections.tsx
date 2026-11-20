@@ -5,60 +5,52 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { Reveal, Marquee } from "./Motion";
 import FaqList from "./FaqList";
+import HeroVideo from "./HeroVideo";
 
 export function Hero(){
   return (
     <section className="relative overflow-hidden border-b border-slate-100">
       <div className="hero-glow pointer-events-none absolute inset-0" />
-      <div className="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
-        <div>
-          <div className="hero-rise hero-rise-1 flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full border border-[#d9e0ff] bg-[#f4f6ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#010ed0]">ISO 9001:2015 CERTIFIED</span>
-            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">RC 1511690</span>
-            <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">Nationwide coverage</span>
+      <div className="container-x relative grid gap-10 py-14 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14 lg:py-24">
+        {/* On phones the copy, the banner and the actions become three stacked
+            blocks so the film sits high on the page; on desktop the wrapper
+            collapses back into a normal column. */}
+        <div className="contents lg:block">
+          <div>
+            <div className="hero-rise hero-rise-1 flex flex-wrap items-center gap-2.5">
+              <span className="rounded-full border border-[#d9e0ff] bg-[#f4f6ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#010ed0]">ISO 9001:2015 CERTIFIED</span>
+              <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">RC 1511690</span>
+              <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">Nationwide coverage</span>
+            </div>
+
+            <h1 className="hero-rise hero-rise-2 mt-6 text-[clamp(2.4rem,5vw,3.9rem)] font-bold leading-[1.04]">
+              Simplifying IT<br/>for a <span className="text-[#010ed0]">complex world.</span>
+            </h1>
+
+            <p className="hero-rise hero-rise-3 mt-5 max-w-xl text-[16px] leading-relaxed text-slate-600 sm:text-[17px]">
+              {site.description}
+            </p>
           </div>
 
-          <h1 className="hero-rise hero-rise-2 mt-6 text-[clamp(2.5rem,5vw,3.9rem)] font-bold leading-[1.04]">
-            Simplifying IT<br/>for a <span className="text-[#010ed0]">complex world.</span>
-          </h1>
+          <div className="order-last lg:order-none">
+            <div className="hero-rise hero-rise-4 mt-0 flex flex-wrap gap-3 lg:mt-8">
+              <Link href="/contact" className="btn btn-primary w-full justify-center sm:w-auto">Schedule a consultation</Link>
+              <Link href="/businesses" className="btn btn-outline w-full justify-center sm:w-auto">Explore our businesses</Link>
+            </div>
 
-          <p className="hero-rise hero-rise-3 mt-6 max-w-xl text-[17px] leading-relaxed text-slate-600">
-            {site.description}
-          </p>
-
-          <div className="hero-rise hero-rise-4 mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-primary w-full justify-center sm:w-auto">Schedule a consultation</Link>
-            <Link href="/businesses" className="btn btn-outline w-full justify-center sm:w-auto">Explore our businesses</Link>
+            <dl className="hero-rise hero-rise-5 mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4 lg:mt-12">
+              {site.proof.map(p=>(
+                <div key={p.label}>
+                  <dt className={`font-display font-bold leading-none text-[#071033] ${p.value.length > 6 ? "text-[1.05rem]" : "text-[1.6rem]"}`}>{p.value}</dt>
+                  <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[.1em] text-slate-500">{p.label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-          <dl className="hero-rise hero-rise-5 mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4">
-            {site.proof.map(p=>(
-              <div key={p.label}>
-                <dt className={`font-display font-bold leading-none text-[#071033] ${p.value.length > 6 ? "text-[1.05rem]" : "text-[1.6rem]"}`}>{p.value}</dt>
-                <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[.1em] text-slate-500">{p.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
         <div className="hero-scale relative">
-          <figure className="relative overflow-hidden rounded-3xl border border-slate-200 shadow-[0_30px_70px_-30px_rgba(7,16,51,.35)]">
-            <Image
-              src="/hero-ict.jpg"
-              alt="Focus Group engineers working in the operations office"
-              width={1600}
-              height={1067}
-              priority
-              sizes="(max-width: 1024px) 100vw, 46vw"
-              className="aspect-[4/3] w-full object-cover"
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04091c]/90 via-[#04091c]/55 to-transparent p-4 pt-16 sm:p-5 sm:pt-20">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">ISO 9001:2015</span>
-                <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">ICT Provider of the Year 2024</span>
-              </div>
-            </figcaption>
-          </figure>
+          <HeroVideo />
 
           <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
             <p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">QMS policy</p>
