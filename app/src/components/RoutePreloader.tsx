@@ -86,7 +86,7 @@ export default function RoutePreloader(){
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
           className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-5 bg-white/95 text-[#071033] backdrop-blur"
         >
-          <div className="float rounded-2xl border bg-white p-4 shadow-xl">
+          <div className="logo-surface float rounded-2xl border border-slate-200 p-4 shadow-xl">
             <Image src="/logo.png" alt="Focus Group" width={200} height={54} priority className="h-11 w-auto object-contain" />
           </div>
           <p className="text-[11px] font-bold uppercase tracking-[.2em] text-slate-500">Loading {pathname || "/"}</p>

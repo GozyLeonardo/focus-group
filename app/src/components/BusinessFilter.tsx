@@ -64,7 +64,7 @@ export default function BusinessFilter(){
               transition={{ duration: .28, ease: [.22, 1, .36, 1] }}
             >
               <Link href={`/businesses/${b.slug}`} className="card group flex h-full flex-col overflow-hidden">
-                <div className="flex h-32 items-center justify-center border-b border-slate-100 bg-white px-6">
+                <div className="logo-surface flex h-32 items-center justify-center border-b border-slate-100 px-6">
                   <Image src={b.logo} alt={b.name} width={280} height={80} className="max-h-14 w-auto object-contain"/>
                 </div>
                 <div className="flex flex-1 flex-col p-7">

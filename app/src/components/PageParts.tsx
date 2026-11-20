@@ -37,7 +37,7 @@ export function PageCTA({ title, body, href="/contact", label="Talk to a special
           <h2 className="font-display text-2xl font-bold">{title}</h2>
           <p className="mt-2 max-w-xl text-[15px] text-white/80">{body}</p>
         </div>
-        <Link href={href} className="btn bg-white text-[#010ed0] hover:bg-slate-100">{label}</Link>
+        <Link href={href} className="btn btn-onbrand">{label}</Link>
       </div>
     </section>
   );

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
@@ -7,15 +9,47 @@
   --color-ink: #071033;
 }
 
-:root { color-scheme: light; }
+/* ---------------------------------------------------------------- theme -- */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #f1f5f9;
+  --ink: #071033;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --muted-2: #64748b;
+  --muted-3: #94a3b8;
+  --border: #e2e8f0;
+  --border-soft: #f1f5f9;
+  --header-bg: rgba(255, 255, 255, 0.95);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #060a18;
+  --surface: #0d1430;
+  --surface-2: #111a3a;
+  --surface-3: #172247;
+  --ink: #eef2ff;
+  --ink-soft: #c9d1e8;
+  --muted: #a8b2cd;
+  --muted-2: #8f9ab8;
+  --muted-3: #737e9c;
+  --border: #23304f;
+  --border-soft: #1a2540;
+  --header-bg: rgba(9, 14, 33, 0.92);
+}
 
 html { scroll-behavior: smooth; }
 
 body {
-  background: #ffffff;
-  color: #071033;
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, .font-display {
@@ -40,6 +74,7 @@ h1, h2, h3, .font-display {
   text-transform: uppercase;
   color: #010ed0;
 }
+.dark .eyebrow { color: #8fa0ff; }
 
 .btn {
   display: inline-flex;
@@ -75,10 +110,21 @@ h1, h2, h3, .font-display {
   box-shadow: 0 18px 44px -18px rgba(7, 16, 51, 0.28);
 }
 
+/* Logo artwork is designed for white; keep its tile white in both themes. */
+.logo-surface { background: #fff; }
+
 .float { animation: float 6s ease-in-out infinite; }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
+}
+
+/* Soft brand glow behind the hero copy. */
+.hero-glow {
+  background: radial-gradient(60rem 40rem at 80% -10%, #eef1ff 0%, transparent 60%);
+}
+.dark .hero-glow {
+  background: radial-gradient(60rem 40rem at 80% -10%, rgba(1, 14, 208, 0.35) 0%, transparent 62%);
 }
 
 /* Initial preloader — CSS-only so it starts on first paint, not after hydration */
@@ -123,6 +169,76 @@ h1, h2, h3, .font-display {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* ------------------------------------------------------- dark overrides -- */
+/* Tailwind utilities carry the literal palette, so the dark theme remaps the
+   handful of utility classes the site actually uses onto the token set. */
+
+.dark .bg-white { background-color: var(--surface); }
+.dark .bg-white\/95 { background-color: var(--header-bg); }
+.dark .bg-slate-50 { background-color: var(--surface-2); }
+.dark .bg-slate-50\/60 { background-color: rgba(17, 26, 58, 0.6); }
+.dark .bg-slate-50\/70 { background-color: rgba(17, 26, 58, 0.7); }
+.dark .bg-slate-50\/80 { background-color: rgba(17, 26, 58, 0.8); }
+.dark .bg-slate-100 { background-color: var(--surface-3); }
+.dark .bg-\[\#f4f6ff\] { background-color: #17224a; }
+.dark .hover\:bg-slate-50:hover, .dark .hover\:bg-slate-50\/70:hover { background-color: var(--surface-3); }
+.dark .hover\:bg-slate-100:hover { background-color: var(--surface-3); }
+
+.dark .border-slate-100 { border-color: var(--border-soft); }
+.dark .border-slate-200 { border-color: var(--border); }
+.dark .border-slate-300 { border-color: #2c3b5e; }
+.dark .border-\[\#d9e0ff\] { border-color: #2c3b6e; }
+
+.dark .text-slate-400 { color: var(--muted-3); }
+.dark .text-slate-500 { color: var(--muted-2); }
+.dark .text-slate-600 { color: var(--muted); }
+.dark .text-slate-700 { color: var(--ink-soft); }
+.dark .text-\[\#071033\] { color: var(--ink); }
+.dark .text-\[\#010ed0\] { color: #a3b4ff; }
+.dark .text-\[\#010ed0\]\/40 { color: rgba(163, 180, 255, 0.4); }
+.dark .hover\:text-\[\#010ed0\]:hover { color: #a3b4ff; }
+.dark .hover\:text-\[\#010ed0\]\/80:hover { color: rgba(163, 180, 255, 0.8); }
+.dark .bg-\[\#010ed0\] { background-color: #2b3ce0; }
+.dark .border-\[\#010ed0\] { border-color: #4a5bf0; }
+
+/* The wordmark is navy artwork: give it a light tile so it stays legible. */
+.logo-tile { display: block; border-radius: 0.65rem; }
+.dark .logo-tile { background: #fff; padding: 0.4rem 0.55rem; }
+
+.dark .card { background: var(--surface); border-color: var(--border); }
+.dark .card:hover { border-color: #3d4d78; box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.65); }
+
+.dark .btn-outline { background: var(--surface); color: var(--ink); border-color: #2c3b5e; }
+.dark .btn-outline:hover { background: var(--surface-2); border-color: #8fa0ff; }
+.dark .btn-primary:hover { background: #1b2a63; }
+
+.dark .logo-surface { background: #fff; }
+
+.dark .bg-emerald-50 { background-color: #052a20; }
+.dark .border-emerald-200 { border-color: #0f5c45; }
+.dark .text-emerald-700 { color: #6ee7b7; }
+.dark .text-emerald-800, .dark .text-emerald-900 { color: #a7f3d0; }
+
+.dark .bg-amber-50 { background-color: #2b2107; }
+.dark .border-amber-200 { border-color: #6d5411; }
+.dark .text-amber-800, .dark .text-amber-900 { color: #fcd34d; }
+
+.dark .bg-red-50, .dark .bg-red-50\/40 { background-color: #2b1015; }
+.dark .border-red-400 { border-color: #7f1d1d; }
+.dark .text-red-600, .dark .text-red-700 { color: #fca5a5; }
+
+.dark ::placeholder { color: #6b7694; }
+.dark input, .dark textarea, .dark select { color: var(--ink); }
+
+.dark .preloader { background: var(--bg) !important; }
+.dark .preloader .logo-surface { background: #fff; }
+
+/* Solid white panels sitting on brand-coloured backgrounds stay white. */
+.btn-onbrand { background: #fff; color: #010ed0; }
+.btn-onbrand:hover { background: #eef1ff; }
+.dark .btn-onbrand { background: #fff; color: #010ed0; }
+.dark .btn-onbrand:hover { background: #eef1ff; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

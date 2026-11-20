@@ -28,7 +28,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
         <div className="container-x relative">
           <Link href="/businesses" className="text-[12px] font-semibold text-white/70 hover:text-white">← All businesses</Link>
           <div className="mt-6 flex flex-wrap items-center gap-6">
-            <div className="flex h-24 items-center rounded-2xl bg-white px-6 shadow-2xl ring-4 ring-white/25">
+            <div className="logo-surface flex h-24 items-center rounded-2xl px-6 shadow-2xl ring-4 ring-white/25">
               <Image src={b.logo} alt={b.name} width={300} height={90} className="max-h-14 w-auto object-contain"/>
             </div>
             <div>

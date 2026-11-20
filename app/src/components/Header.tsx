@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LiveBadge } from "./Motion";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   ["Home", "/"],
@@ -63,7 +64,6 @@ export default function Header(){
       <div className="bg-[#071033] text-white">
         <div className="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2 text-[11.5px]">
           <span className="hidden text-white/70 sm:inline">Enterprise ICT · ISO 9001:2015 · Lagos / Abuja / Rivers</span>
-          <span className="text-white/70 sm:hidden">Enterprise ICT · Lagos / Abuja / Rivers</span>
           <div className="flex items-center gap-4">
             <LiveBadge/>
             <a href="tel:+2349034922433" className="font-semibold hover:text-white/80">+234 903 492 2433</a>
@@ -74,7 +74,7 @@ export default function Header(){
 
       <header className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow duration-300 ${scrolled ? "border-slate-200 shadow-[0_8px_24px_-16px_rgba(7,16,51,.45)]" : "border-slate-200"}`}>
         <div className="container-x flex items-center justify-between gap-4 py-3">
-          <Link href="/" className="shrink-0" aria-label="Focus Group Limited — home">
+          <Link href="/" className="logo-tile shrink-0" aria-label="Focus Group Limited — home">
             <Image src="/logo.png" alt="Focus Group Limited" width={200} height={52} priority className="h-11 w-auto object-contain"/>
           </Link>
 
@@ -95,20 +95,24 @@ export default function Header(){
             })}
           </nav>
 
-          <div className="hidden items-center gap-4 md:flex">
-            <Link href="/client-support" className={`text-[13px] font-semibold transition hover:text-[#010ed0] ${isActive(pathname,"/client-support") ? "text-[#010ed0]" : "text-slate-600"}`}>Client Support</Link>
-            <Link href="/contact" className="btn btn-primary !px-5 !py-2.5 !text-[13px]">Contact Us</Link>
-          </div>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden items-center gap-4 md:flex">
+              <Link href="/client-support" className={`text-[13px] font-semibold transition hover:text-[#010ed0] ${isActive(pathname,"/client-support") ? "text-[#010ed0]" : "text-slate-600"}`}>Client Support</Link>
+              <Link href="/contact" className="btn btn-primary !px-5 !py-2.5 !text-[13px]">Contact Us</Link>
+            </div>
 
-          <button
-            onClick={()=>setOpen(!open)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-[13px] font-semibold transition hover:border-[#010ed0] hover:text-[#010ed0] lg:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
+            <ThemeToggle/>
+
+            <button
+              onClick={()=>setOpen(!open)}
+              className="rounded-lg border border-slate-300 px-3 py-2 text-[13px] font-semibold transition hover:border-[#010ed0] hover:text-[#010ed0] lg:hidden"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
 
         {/* Reading progress, pinned to the bottom edge of the sticky header */}

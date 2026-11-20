@@ -8,8 +8,8 @@ import FaqList from "./FaqList";
 
 export function Hero(){
   return (
-    <section className="relative overflow-hidden border-b border-slate-100 bg-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_80%_-10%,#eef1ff_0%,transparent_60%)]" />
+    <section className="relative overflow-hidden border-b border-slate-100">
+      <div className="hero-glow pointer-events-none absolute inset-0" />
       <div className="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-24">
         <div>
           <div className="hero-rise hero-rise-1 flex flex-wrap items-center gap-2.5">
@@ -27,8 +27,8 @@ export function Hero(){
           </p>
 
           <div className="hero-rise hero-rise-4 mt-8 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-primary">Schedule a consultation</Link>
-            <Link href="/businesses" className="btn btn-outline">Explore our businesses</Link>
+            <Link href="/contact" className="btn btn-primary w-full justify-center sm:w-auto">Schedule a consultation</Link>
+            <Link href="/businesses" className="btn btn-outline w-full justify-center sm:w-auto">Explore our businesses</Link>
           </div>
 
           <dl className="hero-rise hero-rise-5 mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4">
@@ -42,39 +42,27 @@ export function Hero(){
         </div>
 
         <div className="hero-scale relative">
-          <div className="rounded-3xl border border-[#2233ff] bg-gradient-to-br from-[#010ed0] via-[#0a17e6] to-[#2233ff] p-6 shadow-[0_30px_70px_-30px_rgba(1,14,208,.55)] sm:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[.18em] text-white/75">The group</p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-white">Five businesses. One focus.</h2>
+          <figure className="relative overflow-hidden rounded-3xl border border-slate-200 shadow-[0_30px_70px_-30px_rgba(7,16,51,.35)]">
+            <Image
+              src="/hero-ict.jpg"
+              alt="Focus Group engineers working in the operations office"
+              width={1600}
+              height={1067}
+              priority
+              sizes="(max-width: 1024px) 100vw, 46vw"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04091c]/90 via-[#04091c]/55 to-transparent p-4 pt-16 sm:p-5 sm:pt-20">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">ISO 9001:2015</span>
+                <span className="rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">ICT Provider of the Year 2024</span>
               </div>
-              <span className="hidden shrink-0 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white/90 sm:block">RC 1511690</span>
-            </div>
+            </figcaption>
+          </figure>
 
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              {site.businesses.slice(0,4).map(b=>(
-                <div key={b.slug} className="flex h-20 items-center justify-center rounded-xl bg-white px-3 shadow-lg ring-1 ring-white/40">
-                  <Image src={b.logo} alt={b.name} width={220} height={56} priority className="max-h-12 w-auto object-contain"/>
-                </div>
-              ))}
-              <div className="col-span-2 flex h-20 items-center justify-between rounded-xl bg-white px-4 shadow-lg ring-1 ring-white/40">
-                <Image src={site.businesses[4].logo} alt={site.businesses[4].name} width={220} height={56} priority className="max-h-12 w-auto object-contain"/>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">+ Group services</span>
-              </div>
-            </div>
-
-            <div className="mt-6 rounded-xl border border-white/25 bg-white/[.10] p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/75">QMS policy</p>
-              <p className="mt-2 text-[13px] leading-relaxed text-white/80">{site.qms}</p>
-            </div>
-
-            <div className="mt-3 flex items-center gap-3 rounded-xl border border-white/25 bg-white/[.08] p-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-300/25 text-[13px] font-bold text-emerald-100">★</span>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.16em] text-white/60">Award</p>
-                <p className="text-[12.5px] font-semibold leading-snug text-white/95">ICT Provider of the Year 2024</p>
-              </div>
-            </div>
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">QMS policy</p>
+            <p className="mt-2 text-[13px] leading-relaxed text-slate-600">{site.qms}</p>
           </div>
         </div>
       </div>
@@ -99,7 +87,7 @@ export function Businesses(){
           {site.businesses.map((b,i)=>(
             <Reveal key={b.slug} delay={i*.06}>
               <Link href={`/businesses/${b.slug}`} className="card group flex h-full flex-col overflow-hidden">
-                <div className="flex h-28 items-center justify-center border-b border-slate-100 bg-white px-6">
+                <div className="logo-surface flex h-28 items-center justify-center border-b border-slate-100 px-6">
                   <Image src={b.logo} alt={b.name} width={260} height={70} className="max-h-12 w-auto object-contain"/>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
@@ -301,7 +289,7 @@ export function CTA(){
               <p className="mt-2 max-w-xl text-[15px] text-white/80">Talk to a Focus Group specialist. We respond within one business day.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href="/contact" className="btn bg-white text-[#010ed0] hover:bg-slate-100">Schedule a consultation</Link>
+              <Link href="/contact" className="btn btn-onbrand">Schedule a consultation</Link>
               <a href={site.phoneHref} className="btn border border-white/40 text-white hover:bg-white/10">{site.phoneDisplay}</a>
             </div>
           </div>

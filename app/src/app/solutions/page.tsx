@@ -14,7 +14,7 @@ export default function Solutions(){
     <main>
       <PageHero eyebrow="Solutions" title="End-to-end ICT, under one accountable partner." intro={site.description}>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href="/businesses" className="btn bg-white text-[#071033] hover:bg-slate-100">Our businesses</Link>
+          <Link href="/businesses" className="btn btn-onbrand">Our businesses</Link>
           <Link href="/services" className="btn border border-white/30 text-white hover:bg-white/10">Our services</Link>
         </div>
       </PageHero>
