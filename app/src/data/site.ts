@@ -7,6 +7,13 @@ export const site = {
   phoneHref: "tel:+2349034922433",
   email: "info@focusgroupng.com",
   website: "https://www.focusgroupng.net",
+  social: [
+    { label: "Facebook", href: "https://www.facebook.com/FOCUSGROUPNG", icon: "facebook" },
+    { label: "Instagram", href: "https://www.instagram.com/focusgrouplimited", icon: "instagram" },
+    { label: "LinkedIn", href: "https://ng.linkedin.com/company/focus-group-limited-official", icon: "linkedin" },
+    { label: "X", href: "https://x.com/FocusGroup_Ltd", icon: "x" },
+    { label: "TikTok", href: "https://www.tiktok.com/@focusgrouplimited", icon: "tiktok" },
+  ],
   qms: "Focus Group delivers quality ICT products and services in accordance with ISO 9001:2015 standards and all applicable laws or regulations, ensuring continuous improvement and customer satisfaction.",
   ceo: { name: "Oladipo Raji", title: "President / CEO, Focus Group Limited", photo: "/ceo.jpg" },
   award: "Nigeria's Best Visionary ICT Solutions Service Provider of the Year 2024",
