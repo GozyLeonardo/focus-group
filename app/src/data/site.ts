@@ -18,6 +18,7 @@ export const site = {
   ceo: { name: "Oladipo Raji", title: "President / CEO, Focus Group Limited", photo: "/ceo.jpg" },
   award: "Nigeria's Best Visionary ICT Solutions Service Provider of the Year 2024",
   proof: [
+    { value: "₦2bn+", label: "Annual turnover" },
     { value: "5", label: "Specialist businesses" },
     { value: "3", label: "Offices nationwide" },
     { value: "36+", label: "States & FCT covered" },

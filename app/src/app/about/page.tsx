@@ -29,10 +29,14 @@ export default function About(){
               <p className="mt-2 text-[14px] leading-relaxed text-slate-700">{site.qms}</p>
             </div>
 
-            <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3">
               {site.proof.map(p=>(
                 <div key={p.label}>
-                  <dt className={`font-display font-bold text-[#071033] ${p.value.length > 6 ? "text-[1rem]" : "text-[1.5rem]"}`}>{p.value}</dt>
+                  <dt className={`font-display font-bold text-[#071033] ${p.value.length > 6 ? "text-[1rem]" : "text-[1.5rem]"}`}>
+                    {p.value.startsWith("₦")
+                      ? <><span className="mr-[2px]">{p.value[0]}</span>{p.value.slice(1)}</>
+                      : p.value}
+                  </dt>
                   <dd className="mt-1 text-[10.5px] font-semibold uppercase tracking-[.1em] text-slate-500">{p.label}</dd>
                 </div>
               ))}

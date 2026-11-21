@@ -38,10 +38,14 @@ export function Hero(){
               <Link href="/businesses" className="btn btn-outline w-full justify-center sm:w-auto">Explore our businesses</Link>
             </div>
 
-            <dl className="hero-rise hero-rise-5 mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-4 lg:mt-12">
+            <dl className="hero-rise hero-rise-5 mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-slate-200 pt-8 sm:grid-cols-3 lg:mt-12 lg:grid-cols-5">
               {site.proof.map(p=>(
                 <div key={p.label}>
-                  <dt className={`font-display font-bold leading-none text-[#071033] ${p.value.length > 6 ? "text-[1.05rem]" : "text-[1.6rem]"}`}>{p.value}</dt>
+                  <dt className={`font-display font-bold leading-none text-[#071033] ${p.value.length > 6 ? "text-[0.95rem]" : "text-[1.6rem]"}`}>
+                  {p.value.startsWith("₦")
+                    ? <><span className="mr-[3px]">{p.value[0]}</span>{p.value.slice(1)}</>
+                    : p.value}
+                </dt>
                   <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[.1em] text-slate-500">{p.label}</dd>
                 </div>
               ))}
