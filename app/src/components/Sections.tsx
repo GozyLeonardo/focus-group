@@ -180,16 +180,10 @@ export function Leadership(){
           </blockquote>
           <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-slate-600">{site.president.lead}</p>
 
-          <details className="group mt-5">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-2 text-[13px] font-bold text-[#010ed0] transition hover:gap-3 [&::-webkit-details-marker]:hidden">
-              Read the president&rsquo;s message
-              <span aria-hidden className="transition group-open:rotate-90">→</span>
-            </summary>
-            <div className="mt-4 space-y-3 border-l-2 border-slate-200 pl-4 text-[14px] leading-relaxed text-slate-600">
-              {site.president.paragraphs.map(p=><p key={p.slice(0, 24)}>{p}</p>)}
-              <p className="text-[11.5px] font-semibold uppercase tracking-[.1em] text-slate-400">{site.president.source}</p>
-            </div>
-          </details>
+          <Link href="/president" className="group mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-[#010ed0] transition hover:gap-3">
+            Read the full message
+            <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
+          </Link>
 
           <div className="mt-6">
             <p className="font-display text-base font-bold">{site.ceo.name}</p>

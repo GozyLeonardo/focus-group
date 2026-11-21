@@ -19,13 +19,15 @@ export const site = {
   president: {
     quote: "Focus Group's journey exemplifies what is possible when vision aligns with execution.",
     lead: "We have stayed dedicated to redefining standards and developing homegrown expertise and solutions that compete on a global scale.",
-    paragraphs: [
-      "At Focus Group, we believe that Africa's future will be shaped by innovation, connectivity, and human potential.",
-      "From our earliest days a decade ago, our goal has been clear: to spearhead and bridge the digital divide, empower private and public organisations through technology, and create a future where ICT fosters sustainable economic growth.",
-      "As a company, we are guided by excellence, innovation, integrity, trust, agility and a relentless pursuit of value creation.",
-      "The next decade will be defined by focused growth, bold innovation, and deeper collaboration.",
+    fullSpeech: [
+      "At Focus Group, we believe that Africa's future will be shaped by innovation, connectivity, and human potential. From our earliest days a decade ago, our goal has been clear: to spearhead and bridge the digital divide, empower private and public organisations through technology, and create a future where ICT fosters sustainable economic growth.",
+      "Over the years, this vision has developed through our integrated group structure. Our subsidiaries, such as InfraFocus, ConnectFocus, SoftFocus, and SmartFocus, are strategically positioned to deliver comprehensive ICT solutions across managed services, ICT infrastructure (on-premises and cloud), software solutions, security solutions, automation solutions, bespoke software development, and artificial intelligence.",
+      "As a company, we are guided by excellence, innovation, integrity, trust, agility and a relentless pursuit of value creation. Our solutions today reach private and public sector organisations across Africa. We have helped transform how organisations learn, connect, and grow. From World Bank-sponsored projects to organisations' enterprise ICT project deployments across the financial services, telco, fast-moving consumer goods (FMCG), government, and oil and gas sectors of the economy, we have demonstrated that African ingenuity can deliver world-class outcomes.",
+      "Focus Group's journey exemplifies what is possible when vision aligns with execution. From a small start-up a decade ago to a multi-million-dollar capitalised ICT conglomerate, we have stayed dedicated to redefining standards and developing homegrown expertise and solutions that compete on a global scale. Our recognitions, from The Guardian's Outstanding CEO Award (2018) to Nigeria's top 100 impactful businesses in 2025 by Business Times, reflect not only milestones but also the impact of our collective dedication.",
+      "As we look ahead, our mission is simple — to continue enabling digital transformation across Africa, securing smarter economies, empowering industries, and connecting institutions and communities through technology. To our partners, clients, and team members, thank you for believing in the Focus vision. The next decade will be defined by focused growth, bold innovation, and deeper collaboration. Together, we will continue to shape Africa's digital future.",
     ],
-    source: "Excerpts from the President's welcome speech, Focus Group Company Profile.",
+    signature: "As a company, we are guided by excellence, integrity, and a relentless pursuit of value creation.",
+    source: "President's welcome speech, Focus Group Company Profile.",
   },
   award: "Nigeria's Best Visionary ICT Solutions Service Provider of the Year 2024",
   proof: [
