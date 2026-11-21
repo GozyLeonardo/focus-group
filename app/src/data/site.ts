@@ -16,6 +16,17 @@ export const site = {
   ],
   qms: "Focus Group delivers quality ICT products and services in accordance with ISO 9001:2015 standards and all applicable laws or regulations, ensuring continuous improvement and customer satisfaction.",
   ceo: { name: "Oladipo Raji", title: "President / CEO, Focus Group Limited", photo: "/ceo.jpg" },
+  president: {
+    quote: "Focus Group's journey exemplifies what is possible when vision aligns with execution.",
+    lead: "We have stayed dedicated to redefining standards and developing homegrown expertise and solutions that compete on a global scale.",
+    paragraphs: [
+      "At Focus Group, we believe that Africa's future will be shaped by innovation, connectivity, and human potential.",
+      "From our earliest days a decade ago, our goal has been clear: to spearhead and bridge the digital divide, empower private and public organisations through technology, and create a future where ICT fosters sustainable economic growth.",
+      "As a company, we are guided by excellence, innovation, integrity, trust, agility and a relentless pursuit of value creation.",
+      "The next decade will be defined by focused growth, bold innovation, and deeper collaboration.",
+    ],
+    source: "Excerpts from the President's welcome speech, Focus Group Company Profile.",
+  },
   award: "Nigeria's Best Visionary ICT Solutions Service Provider of the Year 2024",
   proof: [
     { value: "₦2bn+", label: "Annual turnover" },
