@@ -6,6 +6,7 @@ import RoutePreloader from "@/components/RoutePreloader";
 import { BackToTop } from "@/components/Ui";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { site } from "@/data/site";
 
 const inter = Inter({ subsets:["latin"], variable:"--font-inter", display:"swap" });
 const display = Plus_Jakarta_Sans({ subsets:["latin"], variable:"--font-jakarta", display:"swap" });
@@ -23,10 +24,34 @@ export const metadata: Metadata = {
   openGraph: { title: "Focus Group | End-to-End ICT Solutions in Nigeria", description: "End-to-end ICT solutions and services to solve present and future problems.", url: "https://www.focusgroupng.net/", siteName: "Focus Group", images: ["/logo.png"] },
 };
 
+/** Organization structured data — built from the same data the UI renders. */
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  url: site.website,
+  logo: `${site.website}/logo.png`,
+  description: site.description,
+  telephone: site.phoneDisplay,
+  email: site.email,
+  award: site.award,
+  sameAs: site.social.map(s => s.href),
+  address: site.offices.map(o => ({
+    "@type": "PostalAddress",
+    streetAddress: o.lines.join(", "),
+    addressCountry: "NG",
+    ...("phone" in o && o.phone ? { telephone: o.phone } : {}),
+  })),
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }){
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${display.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
+        />
         {/* Applies the stored theme before anything paints, so there is no flash. */}
         <script
           dangerouslySetInnerHTML={{
