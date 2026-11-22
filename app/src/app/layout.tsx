@@ -6,6 +6,7 @@ import { BackToTop } from "@/components/Ui";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/data/site";
+import ChatWidget from "@/components/ChatWidget";
 
 const inter = Inter({ subsets:["latin"], variable:"--font-inter", display:"swap" });
 const display = Plus_Jakarta_Sans({ subsets:["latin"], variable:"--font-jakarta", display:"swap" });
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }){
         <Header/>
         {children}
         <Footer/>
+        <ChatWidget/>
         <BackToTop/>
       </body>
     </html>
