@@ -7,7 +7,7 @@ import { CopyButton } from "@/components/Ui";
 
 export const metadata = {
   title: "Contact | Focus Group",
-  description: "Schedule a consultation with a Focus Group specialist. Offices in Lagos, Abuja and Rivers State. We reply within one business day.",
+  description: "Schedule a consultation with a Focus Group specialist. Offices in Lagos, FCT and Rivers State. We reply within one business day.",
 };
 
 export default function Contact(){

@@ -4,7 +4,7 @@ import { PageHero, PageCTA } from "@/components/PageParts";
 
 export const metadata = {
   title: "Careers | Focus Group",
-  description: "Open roles across infrastructure, cybersecurity, software and managed services — in Lagos, Abuja and Rivers State.",
+  description: "Open roles across infrastructure, cybersecurity, software and managed services — in Lagos, FCT and Rivers State.",
 };
 
 const roles = [
@@ -17,7 +17,7 @@ const roles = [
   },
   {
     title: "Cybersecurity Analyst",
-    location: "Abuja",
+    location: "FCT",
     type: "Full-time",
     summary: "Assess client environments, hunt for weaknesses and help close them properly.",
     points: ["Vulnerability assessment and remediation", "Security architecture reviews", "Incident response support with SmartFocus"],
@@ -41,7 +41,7 @@ const roles = [
 export default function Careers(){
   return (
     <main>
-      <PageHero eyebrow="Careers" title="Build a career on work that matters." intro="We hire across infrastructure, cybersecurity, software and managed services — in Lagos, Abuja and Rivers State. Real systems, real clients, real ownership."/>
+      <PageHero eyebrow="Careers" title="Build a career on work that matters." intro="We hire across infrastructure, cybersecurity, software and managed services — in Lagos, FCT and Rivers State. Real systems, real clients, real ownership."/>
 
       <section className="py-16 sm:py-20">
         <div className="container-x max-w-4xl">

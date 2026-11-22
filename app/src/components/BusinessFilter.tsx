@@ -9,7 +9,7 @@ const filters = [
   { id: "all", label: "All businesses" },
   { id: "infrastructure", label: "Infrastructure", slugs: ["infrafocus"] },
   { id: "software", label: "Software", slugs: ["softfocus", "softsolutions"] },
-  { id: "security", label: "Cybersecurity", slugs: ["smartfocus"] },
+  { id: "security", label: "Security", slugs: ["smartfocus"] },
   { id: "connectivity", label: "Connectivity", slugs: ["connectfocus"] },
 ];
 

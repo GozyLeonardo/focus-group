@@ -45,7 +45,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
             <h2 className="text-[1.35rem] font-bold">What we do</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{b.desc}</p>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-              {b.name} operates as part of Focus Group under one ISO 9001:2015 quality management system, with delivery teams in Lagos, Abuja and Rivers State.
+              {b.name} operates as part of Focus Group under one ISO 9001:2015 quality management system, with delivery teams in Lagos, FCT and Rivers State.
             </p>
 
             <h2 className="mt-10 text-[1.35rem] font-bold">How we engage</h2>

@@ -18,7 +18,7 @@ export default function BusinessesPage(){
           <p className="eyebrow !text-white/80">The group</p>
           <h1 className="mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight">Five specialist businesses. One end-to-end partner.</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/85">
-            Each company owns a discipline — infrastructure, software, cybersecurity, connectivity and mobile — and all five operate under one ISO 9001:2015 quality system. Filter by what you need.
+            Each company owns a discipline — hardware and infrastructure, software and automation, smart buildings, connectivity, and software products — and all five operate under one ISO 9001:2015 quality system. Filter by what you need.
           </p>
         </div>
       </section>

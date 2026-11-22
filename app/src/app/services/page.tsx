@@ -16,7 +16,7 @@ export default function ServicesPage(){
           <p className="eyebrow !text-[#8fa0ff]">Capabilities</p>
           <h1 className="mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight">What we deliver</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70">
-            Six disciplines, one delivery standard. Every service is run by the specialist business that knows it best — and backed by the group&apos;s ISO 9001:2015 quality system.
+            Seven disciplines, one delivery standard under MISSAB+. Every service is run by the specialist business that knows it best — and backed by the group&apos;s ISO 9001:2015 quality system.
           </p>
         </div>
       </section>

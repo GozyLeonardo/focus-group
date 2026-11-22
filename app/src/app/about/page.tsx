@@ -5,7 +5,7 @@ import { PageHero, PageCTA } from "@/components/PageParts";
 
 export const metadata = {
   title: "About Us | Focus Group",
-  description: "Five specialist ICT companies under one ISO 9001:2015 quality system, with offices in Lagos, Abuja and Rivers State.",
+  description: "Five specialist ICT companies under one ISO 9001:2015 quality system, with offices in Lagos, FCT and Rivers State.",
 };
 
 export default function About(){
@@ -21,7 +21,7 @@ export default function About(){
               Focus Group brings together five specialist ICT companies — infrastructure, software, security, connectivity and mobile — so clients work with one accountable partner instead of coordinating several vendors.
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-              Every business in the group operates under the same ISO 9001:2015 quality management system, with offices in Lagos, Abuja and Rivers State.
+              Every business in the group operates under the same ISO 9001:2015 quality management system, with offices in Lagos, FCT and Rivers State.
             </p>
 
             <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">

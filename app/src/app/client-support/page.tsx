@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/Sections";
 
 export const metadata = {
   title: "Client Support | Focus Group",
-  description: "Support, monitoring and incident response for existing Focus Group clients across Lagos, Abuja and Rivers State.",
+  description: "Support, monitoring and incident response for existing Focus Group clients across Lagos, FCT and Rivers State.",
 };
 
 export default function Support(){
@@ -29,7 +29,7 @@ export default function Support(){
             </div>
             <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-5">
               <p className="text-[11px] font-bold uppercase tracking-[.14em] text-slate-500">Service coverage</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-slate-600">Monitoring and managed support across Lagos, Abuja and Rivers State, delivered under our ISO 9001:2015 quality system.</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-slate-600">Monitoring and managed support across Lagos, FCT and Rivers State, delivered under our ISO 9001:2015 quality system.</p>
             </div>
           </div>
 
