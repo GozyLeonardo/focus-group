@@ -4,7 +4,37 @@ import { buildSystemPrompt, CHAT_MODEL, CHAT_URL } from "@/lib/chat";
 
 const API_KEY = process.env.GROQ_API_KEY || "";
 
+// In-memory rate limiter: 30 requests per 10 minutes per client IP.
+const hits = new Map<string, number[]>();
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_HITS = 30;
+
+function limited(ip: string){
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
+  if (list.length >= MAX_HITS) return true;
+  list.push(now);
+  hits.set(ip, list);
+  return false;
+}
+
+function clientIp(req: Request){
+  return (
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
 export async function POST(req: Request){
+  const ip = clientIp(req);
+  if (limited(ip)) {
+    return Response.json(
+      { reply: "For further information, please reach out to the team — call +234 903 492 2433 or email info@focusgroupng.com." },
+      { status: 429 },
+    );
+  }
+
   let body: { name?: string; email?: string; messages?: { role: string; content: string }[] };
   try { body = await req.json(); } catch { return Response.json({ error: "Invalid request." }, { status: 400 }); }
 
