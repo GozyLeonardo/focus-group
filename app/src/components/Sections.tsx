@@ -62,7 +62,7 @@ export function Hero(){
           </div>
         </div>
       </div>
-      <Marquee items={["MISSAB+","Managed Services","Infrastructure","Software","Security","Automation","Bespoke Solutions","Artificial Intelligence"]}/>
+      <Marquee items={["Managed Services","Infrastructure","Software","Security","Automation","Bespoke Solutions","Artificial Intelligence"]}/>
     </section>
   );
 }
