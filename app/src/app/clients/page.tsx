@@ -34,7 +34,9 @@ export default function Clients(){
                 <div className="flex h-16 w-full items-center justify-center">
                   <Image src={p.src} alt={p.name} width={240} height={90} className="max-h-14 w-auto object-contain"/>
                 </div>
-                <p className="mt-3 text-[12px] font-semibold text-slate-500">{p.name}</p>
+                {p.name === "Microsoft" && (
+                  <p className="mt-3 text-[12px] font-semibold text-slate-500">{p.name}</p>
+                )}
               </li>
             ))}
           </ul>
