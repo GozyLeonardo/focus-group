@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { site } from "@/data/site";
-import { PageHero, PageCTA } from "@/components/PageParts";
+import { PageCTA } from "@/components/PageParts";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -20,6 +20,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
   if (!b) notFound();
 
   const others = site.businesses.filter(x => x.slug !== slug);
+  const services = site.services.filter(s => (b.services as unknown as string[]).includes(s.slug));
 
   return (
     <main>
@@ -42,13 +43,75 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
       <section className="py-16 sm:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16">
           <div>
-            <h2 className="text-[1.35rem] font-bold">What we do</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{b.desc}</p>
+            <h2 className="text-[1.35rem] font-bold">Who they are</h2>
+            <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">{b.lead}</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{b.note}</p>
             <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
               {b.name} operates as part of Focus Group under one ISO 9001:2015 quality management system, with delivery teams in Lagos, FCT and Rivers State.
             </p>
 
-            <h2 className="mt-10 text-[1.35rem] font-bold">How we engage</h2>
+            <h2 className="mt-10 text-[1.35rem] font-bold">What they deliver</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {(b.capabilities as unknown as [string, string][]).map(([title, text])=>(
+                <div key={title} className="rounded-xl border border-slate-200 bg-white p-5">
+                  <p className="text-[14px] font-bold text-[#071033]">{title}</p>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{text}</p>
+                </div>
+              ))}
+            </div>
+
+            {(b.products as unknown as [string, string][]).length > 0 && (
+              <>
+                <h2 className="mt-10 text-[1.35rem] font-bold">Products in market</h2>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {(b.products as unknown as [string, string][]).map(([name, text])=>(
+                    <div key={name} className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                      <p className="text-[14px] font-bold text-[#071033]">{name}</p>
+                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{text}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {(b.oems as unknown as string[]).length > 0 && (
+              <>
+                <h2 className="mt-10 text-[1.35rem] font-bold">Manufacturer relationships</h2>
+                <p className="mt-3 text-[14px] leading-relaxed text-slate-600">
+                  Hardware delivered and supported across the major brands, including:
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {(b.oems as unknown as string[]).map(o=>(
+                    <li key={o} className="rounded-full border border-slate-200 px-3 py-1 text-[12.5px] font-semibold text-slate-600">{o}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            <h2 className="mt-10 text-[1.35rem] font-bold">Who they serve</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {(b.sectors as unknown as string[]).map(s=>(
+                <li key={s} className="rounded-full bg-[#f4f6ff] px-3 py-1 text-[12.5px] font-semibold text-[#010ed0]">{s}</li>
+              ))}
+            </ul>
+
+            {services.length > 0 && (
+              <>
+                <h2 className="mt-10 text-[1.35rem] font-bold">Related services</h2>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {services.map(s=>(
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#010ed0]">
+                        <span className="text-[14px] font-semibold text-[#071033]">{s.name}</span>
+                        <span aria-hidden className="text-[#010ed0]">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            <h2 className="mt-10 text-[1.35rem] font-bold">How they engage</h2>
             <ol className="mt-4 space-y-3">
               {["Discovery call to understand your environment and constraints.","Written scope with clear deliverables and success measures.","Delivery by the specialist team, with group-level quality assurance.","Ongoing support and review."].map((s,i)=>(
                 <li key={s} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4">
