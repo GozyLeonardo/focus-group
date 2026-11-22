@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-import { buildSystemPrompt, CHAT_MODEL, MODEL_ROUTER_URL } from "@/lib/chat";
+import { buildSystemPrompt, CHAT_MODEL, CHAT_URL } from "@/lib/chat";
 
-const ROUTER_KEY = process.env.MODEL_ROUTER_KEY || "";
+const API_KEY = process.env.GROQ_API_KEY || "";
 
 export async function POST(req: Request){
   let body: { name?: string; email?: string; messages?: { role: string; content: string }[] };
@@ -14,7 +14,7 @@ export async function POST(req: Request){
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : "";
   const email = typeof body.email === "string" ? body.email.trim().slice(0, 200) : "";
 
-  if (!ROUTER_KEY) {
+  if (!API_KEY) {
     return Response.json({
       reply: "For further information, please reach out to the team — call +234 903 492 2433 or email info@focusgroupng.com.",
     });
@@ -31,9 +31,9 @@ export async function POST(req: Request){
   };
 
   try {
-    const res = await fetch(MODEL_ROUTER_URL, {
+    const res = await fetch(CHAT_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${ROUTER_KEY}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${API_KEY}` },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(30000),
     });

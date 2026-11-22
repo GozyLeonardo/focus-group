@@ -4,10 +4,8 @@ import { site } from "@/data/site";
  * The chatbot's fixed knowledge and rules, generated from site data so it
  * cannot drift from the site. Guardrails follow the client's own brief.
  */
-export const CHAT_MODEL = process.env.MODEL_ROUTER_MODEL || "openrouter/openai/gpt-4o-mini";
-export const MODEL_ROUTER_URL =
-  process.env.MODEL_ROUTER_URL ||
-  "https://lawrence-model-router-cngce8d2czb7cxf5.westus3-01.azurewebsites.net/api/v1/chat/completions";
+export const CHAT_MODEL = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
+export const CHAT_URL = "https://api.groq.com/openai/v1/chat/completions";
 
 const businesses = site.businesses.map(b => `- ${b.name} (${b.theme}): ${b.desc}`).join("\n");
 const services = site.services.map(s => `- ${s.name}: ${s.desc}`).join("\n");
