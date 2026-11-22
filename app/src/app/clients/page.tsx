@@ -1,4 +1,5 @@
 export const dynamic = "force-dynamic";
+import Image from "next/image";
 import { site } from "@/data/site";
 import { PageHero, PageCTA } from "@/components/PageParts";
 
@@ -27,9 +28,11 @@ export default function Clients(){
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">
             Eleven certified technology partnerships. Hardware and platforms are recommended on fit, not on what happens to be in stock.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {site.oemPartners.map(p=>(
-              <li key={p} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700">{p}</li>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {site.partnerLogos.map(src=>(
+              <li key={src} className="flex h-24 items-center justify-center rounded-xl border border-slate-200 bg-white p-4">
+                <Image src={src} alt="Technology partner" width={240} height={90} className="max-h-14 w-auto object-contain"/>
+              </li>
             ))}
           </ul>
         </div>

@@ -138,7 +138,7 @@ export const site = {
     { slug: "bespoke", name: "Bespoke Solutions", owner: "SoftSolutions Concept", desc: "Tailored applications, integrations and AI-led solutions built to fit." },
     { slug: "artificial-intelligence", name: "Artificial Intelligence", owner: "SoftSolutions Concept", desc: "Applied across managed services, infrastructure, software, security, automation and bespoke solutions." },
   ],
-  oemPartners: ["Arista", "Cisco", "Dell Technologies", "HP", "Fortinet", "Sophos", "CrowdStrike", "Check Point", "Microsoft", "Amazon Web Services", "RackCentre"],
+  partnerLogos: ["/partners/partner-01.png","/partners/partner-02.png","/partners/partner-03.png","/partners/partner-04.png","/partners/partner-05.png","/partners/partner-06.png","/partners/partner-07.png","/partners/partner-08.png","/partners/partner-09.png","/partners/partner-10.png","/partners/partner-11.png"],
   why: [
     { title: "Cost-effectiveness", desc: "Technology that pays for itself — lower running costs, fewer surprises, better margins." },
     { title: "Innovative technology", desc: "We track what is actually worth adopting, then put it to work in your business." },
