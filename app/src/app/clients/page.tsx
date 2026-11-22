@@ -29,9 +29,12 @@ export default function Clients(){
             Eleven certified technology partnerships. Hardware and platforms are recommended on fit, not on what happens to be in stock.
           </p>
           <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {site.partnerLogos.map(src=>(
-              <li key={src} className="flex h-24 items-center justify-center rounded-xl border border-slate-200 bg-white p-4">
-                <Image src={src} alt="Technology partner" width={240} height={90} className="max-h-14 w-auto object-contain"/>
+            {site.partnerLogos.map(p=>(
+              <li key={p.src} className="flex flex-col items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
+                <div className="flex h-16 w-full items-center justify-center">
+                  <Image src={p.src} alt={p.name} width={240} height={90} className="max-h-14 w-auto object-contain"/>
+                </div>
+                <p className="mt-3 text-[12px] font-semibold text-slate-500">{p.name}</p>
               </li>
             ))}
           </ul>
