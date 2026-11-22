@@ -6,6 +6,7 @@ export const site = {
   phoneDisplay: "+234 903 492 2433",
   phoneHref: "tel:+2349034922433",
   email: "info@focusgroupng.com",
+  recruitmentEmail: "recruitment@focusgroupng.com",
   website: "https://www.focusgroupng.net",
   social: [
     { label: "Facebook", href: "https://www.facebook.com/FOCUSGROUPNG", icon: "facebook" },

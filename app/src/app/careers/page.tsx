@@ -74,14 +74,14 @@ export default function Careers(){
                       </li>
                     ))}
                   </ul>
-                  <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Application: ${r.title}`)}`} className="btn btn-primary mt-5 !px-4 !py-2.5 !text-[13px]">Apply for this role</a>
+                  <a href={`mailto:${site.recruitmentEmail}?subject=${encodeURIComponent(`Application: ${r.title}`)}`} className="btn btn-primary mt-5 !px-4 !py-2.5 !text-[13px]">Apply for this role</a>
                 </div>
               </details>
             ))}
           </div>
 
           <p className="mt-6 text-[14px] text-slate-600">
-            Don&apos;t see your role? Send your CV to <a href={`mailto:${site.email}`} className="font-semibold text-[#010ed0] underline-offset-2 hover:underline">{site.email}</a> and tell us what you would build.
+            Don&apos;t see your role? Send your CV to <a href={`mailto:${site.recruitmentEmail}`} className="font-semibold text-[#010ed0] underline-offset-2 hover:underline">{site.recruitmentEmail}</a> and tell us what you would build.
           </p>
         </div>
       </section>
