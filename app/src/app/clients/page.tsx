@@ -32,19 +32,6 @@ export default function Clients(){
               <li key={p} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-700">{p}</li>
             ))}
           </ul>
-
-          <h2 className="mt-12 text-[1.35rem] font-bold">Selected clients</h2>
-          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">
-            Organisations the group has delivered for, named with their permission.
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {(site.clients as unknown as [string, string][]).map(([sector, name])=>(
-              <div key={name} className="rounded-xl border border-slate-200 bg-white p-5 transition hover:border-[#010ed0]">
-                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-slate-400">{sector}</p>
-                <p className="mt-1.5 text-[15px] font-semibold text-[#071033]">{name}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

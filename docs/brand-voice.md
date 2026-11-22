@@ -1,132 +1,95 @@
 # Brand Voice — Focus Group Limited
 
-The single authority for every sentence on this site. Copy is measured against
-this document, not against taste. If a line fails here, it does not ship.
+This is the company's voice, taken from its own profile documents. It is not a
+style imposed on the company — it is how the company already describes itself,
+made consistent.
 
 ---
 
-## 1. Who we are writing for
+## 1. Who we speak to
 
-**The technical buyer first.** IT managers, heads of infrastructure, security
-leads. They are not impressed by adjectives. They check: can you run this, have
-you run it before, who answers at 2am, and will you still be here in year three.
+**The technical buyer and the executive buyer, together.**
 
-Everyone else — the MD, procurement, the tender panel — is secondary. If the
-technical buyer believes us, the others follow. If we write for the MD first, we
-sound like every other vendor and convince nobody.
+The engineer reads the detail and checks that we can actually do the work. The
+decision-maker reads the promise and checks that the risk is handled. The site
+must serve both in the same paragraph: the precise technical fact first, and the
+plain consequence for the business right after it.
 
-## 2. What we are arguing against
+Nothing is dumbed down, and nothing is left to a specialist to decode.
 
-**The vendor who disappears after commissioning.**
+## 2. How the company carries itself
 
-Install, invoice, vanish. The number that stops working is never the number that
-picks up. That is the industry's default behaviour, and it is the thing this
-brand exists to contradict.
+**The institution that is also the technical authority.**
 
-We argue against the *behaviour*, never against a named competitor. No rival is
-mentioned on this site, ever. The contrast is made by stating what we do, not by
-damaging anyone else.
+- Established. A decade of delivery; no need to raise the voice.
+- Proven. What we claim, we have done, and we can point to it.
+- Authoritative. We lead with knowledge, not persuasion.
 
-## 3. The voice model
+Confidence shows as precision. Warmth shows as willingness to answer. Neither
+one shows as volume.
 
-**The institution.**
+## 3. Person and naming
 
-Weighty, established, unhurried. The tone of an organisation that has been here
-for years and expects to be here for decades. It does not chase. It does not
-perform enthusiasm. It states what is true and lets the reader do the arithmetic.
+- **We** and **our** for Focus Group. Always.
+- The five businesses are **named plainly** as arms of one body:
+  "InfraFocus delivers…", "SoftFocus automates…", "SmartFocus connects…".
+- They are never "they". One company, one voice, five names.
 
-What that means in practice:
+## 4. Register — technical, with a plain summary
 
-- Confidence shown by precision, not volume.
-- No urgency tactics. No "act now". No countdowns.
-- No excitement. A new office is not thrilling; it is open.
-- Sentences end. They do not trail into exclamation marks.
-- We can be plain and still be weighty. Plainness is not casualness.
+Lead with the precise technical fact, then give the plain consequence in the
+same breath, so an executive can follow without a translator.
 
-## 4. Register
+> "We deliver converged infrastructure — compute, storage and networking
+> engineered together. In practice, that means one system to run instead of
+> three suppliers to coordinate."
 
-**Plain, precise, no jargon.** Business English at full weight.
+Technical depth is welcome. Jargon without a plain line is not.
 
-- Technical terms only where the technical buyer needs them, and only once
-  defined by context. No acronym soup.
-- Short words over long ones. "Use" not "utilise". "Help" not "facilitate".
-- One idea per sentence. If a sentence needs a second comma to survive, split it.
-- Numbers are welcome and specific: 36 states and the FCT, three offices,
-  ISO 9001:2015, RC 1511690. Vague numbers ("many", "several") are not.
+## 5. What the copy feels like
 
-## 5. Hard bans
+- **Confident** — certainty without arrogance.
+- **Warm** — a partner, not a supplier.
+- **Proud of local roots** — a Nigerian company competing on a global stage.
+- **Formal** — proper and structured, never casual.
+- **Unhurried** — never rushed, never pleading.
 
-Never, in any copy on this site:
+## 6. What the copy never does
 
-1. **Corporate filler** — world-class, cutting-edge, seamless, robust,
-   innovative, solutions provider, leverage, synergy, best-in-class, holistic.
-2. **Hype and enthusiasm** — exclamation marks, "we're thrilled", "exciting news",
-   emoji, stacked superlatives.
-3. **Abstract benefit phrasing** — "unlock your potential", "empower your
-   business", "transform your journey". A benefit must name its object.
-4. **Attacks on named rivals.** No competitor is named. Ever.
-5. **Unverifiable claims** — any statistic, certification or award that cannot be
-   pointed to in a client document.
+1. **Hype.** No exclamation marks, no "we're thrilled".
+2. **Abstract promises.** A benefit must name its object. Not "unlock your
+   potential" — "the payroll runs without your team touching it".
+3. **Name rivals.** No competitor is ever mentioned.
+4. **Filler.** If deleting a word changes nothing, delete it.
+5. **Unverifiable claims.** No number, award or client that cannot be pointed
+   to in a document.
 
-And the standing rule: **every word must earn its place.** If deleting a word
-changes nothing, delete it.
+## 7. The takeaway
 
-## 6. Mechanics
+A reader should leave with one feeling: **we can rely on them.**
 
-- **Sentence length:** 8–18 words. Average under 15.
-- **Paragraphs:** 1–3 sentences. No walls of text.
-- **Person:** "we" for the group, "you" for the reader. Never "the client".
-- **Voice:** active. "We monitor your infrastructure" — not "infrastructure is
-  monitored by our team".
-- **Contractions:** allowed sparingly ("we're", "don't"). They keep the
-  institution human without making it casual.
-- **Headlines:** a claim, not a label. "Three offices. National coverage." beats
-  "Our Offices".
-- **CTAs:** an instruction, not a plea. "Schedule a consultation" — not "Get in
-  touch today!".
+Every page is written to leave that impression — not to persuade, but to make
+reliance the obvious choice.
 
-## 7. The test
+## 8. The test
 
-Before a line ships, ask four questions:
+Before copy ships, ask four questions:
 
-1. Would an IT manager believe it?
-2. Could a competitor say the same sentence? If yes, it is not ours — sharpen it.
-3. Does it survive the deletion test — is every word carrying weight?
-4. Is it calm? If it sounds excited, cut until it is not.
+1. Can the technical buyer verify it, and can the executive grasp it?
+2. Does it speak as "we", with the five businesses as named arms?
+3. Is it calm, formal and warm — never pleading, never cold?
+4. Is every claim traceable to a company document?
 
 ---
 
-## 8. Calibration — current copy, rebuilt in this voice
+## 9. Calibration
 
-**Hero**
-- Before: *"Five specialist ICT companies, one accountable partner. Focus Group
-  designs, delivers and supports the technology that runs modern Nigerian
-  organisations — from infrastructure and security to software and mobile."*
-- After: **"Five companies. One contract. One number to call when something
-  breaks."**
-- Why: same facts, stated as consequences. Names the opponent (the number nobody
-  answers) without naming a rival.
+**Weak:** "Leveraging world-class technology to unlock your potential."
+**Company:** "We deliver enterprise infrastructure on the major global brands,
+so what you buy is fit for purpose — not whatever a vendor happens to resell."
 
-**Business card — InfraFocus**
-- Before: *"We run the day-to-day monitoring, management and support of your IT,
-  so your own team can get back to the business."*
-- After: **"We watch your infrastructure so your team does not have to. Monitoring,
-  patching and support, every day."**
-- Why: active, specific, no benefit-abstraction.
-
-**Delivery process**
-- Before: *"A proven delivery process"*
-- After: **"How the work actually runs"**
-- Why: "proven" is a claim with nothing behind it. The institution does not
-  assert; it shows.
-
-**CTA**
-- Before: *"Ready to simplify your IT?"*
-- After: **"Tell us what is failing."**
-- Why: removes the rhetorical question and the marketing cadence. Hands the
-  reader a concrete act.
-
-**Trust line**
-- Before: *"Recognised for work that holds up."*
-- After: **"Awarded. Audited. Still answering the phone."**
-- Why: three facts in sequence, no adjective doing the work of evidence.
+**Weak:** "Our subsidiaries are strategically positioned to provide comprehensive
+solutions."
+**Company:** "InfraFocus delivers the hardware, ConnectFocus binds it together,
+SoftFocus automates the work, SmartFocus makes the buildings respond, and Soft
+Solution Concept builds the software — five arms, one accountable company."
