@@ -24,7 +24,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-[#241a80] bg-[#201060] py-14 text-white sm:py-18">
+      <section className="relative overflow-hidden border-b border-[#0a17e6] bg-[#010ed0] py-14 text-white sm:py-18">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_22rem_at_90%_-10%,rgba(255,255,255,.25),transparent_60%)]" />
         <div className="container-x relative">
           <Link href="/businesses" className="text-[12px] font-semibold text-white/70 hover:text-white">← All businesses</Link>
@@ -92,7 +92,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
             <h2 className="mt-10 text-[1.35rem] font-bold">Who we serve</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {(b.sectors as unknown as string[]).map(s=>(
-                <li key={s} className="rounded-full bg-[#f2eeff] px-3 py-1 text-[12.5px] font-semibold text-[#201060]">{s}</li>
+                <li key={s} className="rounded-full bg-[#f4f6ff] px-3 py-1 text-[12.5px] font-semibold text-[#010ed0]">{s}</li>
               ))}
             </ul>
 
@@ -104,7 +104,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
                     <li key={s.slug}>
                       <Link href={`/services/${s.slug}`} className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#d02010]">
                         <span className="text-[14px] font-semibold text-[#071033]">{s.name}</span>
-                        <span aria-hidden className="text-[#201060]">→</span>
+                        <span aria-hidden className="text-[#010ed0]">→</span>
                       </Link>
                     </li>
                   ))}
@@ -116,7 +116,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
             <ol className="mt-4 space-y-3">
               {["Discovery call to understand your environment and constraints.","Written scope with clear deliverables and success measures.","Delivery by the specialist team, with group-level quality assurance.","Ongoing support and review."].map((s,i)=>(
                 <li key={s} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#201060] text-[11px] font-bold text-white">{i+1}</span>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#010ed0] text-[11px] font-bold text-white">{i+1}</span>
                   <span className="text-[14px] leading-relaxed text-slate-600">{s}</span>
                 </li>
               ))}

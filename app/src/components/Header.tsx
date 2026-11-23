@@ -86,10 +86,10 @@ export default function Header(){
                   key={h}
                   href={h}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-1 transition hover:text-[#d02010] ${active ? "text-[#201060]" : ""}`}
+                  className={`relative py-1 transition hover:text-[#d02010] ${active ? "text-[#010ed0]" : ""}`}
                 >
                   {t}
-                  <span className={`absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-[#201060] transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}/>
+                  <span className={`absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-[#010ed0] transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0"}`}/>
                 </Link>
               );
             })}
@@ -97,7 +97,7 @@ export default function Header(){
 
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="hidden items-center gap-4 md:flex">
-              <Link href="/client-support" className={`text-[13px] font-semibold transition hover:text-[#d02010] ${isActive(pathname,"/client-support") ? "text-[#201060]" : "text-slate-600"}`}>Client Support</Link>
+              <Link href="/client-support" className={`text-[13px] font-semibold transition hover:text-[#d02010] ${isActive(pathname,"/client-support") ? "text-[#010ed0]" : "text-slate-600"}`}>Client Support</Link>
               <Link href="/contact" className="btn btn-primary !px-5 !py-2.5 !text-[13px]">Contact Us</Link>
             </div>
 
@@ -117,7 +117,7 @@ export default function Header(){
 
         {/* Reading progress, pinned to the bottom edge of the sticky header */}
         <div aria-hidden className="absolute inset-x-0 -bottom-px h-[2px]">
-          <div className="h-full origin-left bg-[#201060] transition-transform duration-150 ease-out" style={{ transform: `scaleX(${progress})` }}/>
+          <div className="h-full origin-left bg-[#010ed0] transition-transform duration-150 ease-out" style={{ transform: `scaleX(${progress})` }}/>
         </div>
 
         <div id="mobile-menu" hidden={!open} className="border-t border-slate-200 bg-white lg:hidden">
@@ -130,7 +130,7 @@ export default function Header(){
                   href={h}
                   onClick={()=>setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-[14px] font-medium transition ${active ? "bg-[#f2eeff] text-[#201060]" : "text-slate-700 hover:bg-slate-50"}`}
+                  className={`rounded-lg px-3 py-2.5 text-[14px] font-medium transition ${active ? "bg-[#f4f6ff] text-[#010ed0]" : "text-slate-700 hover:bg-slate-50"}`}
                 >
                   {t}
                 </Link>

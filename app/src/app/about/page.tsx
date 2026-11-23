@@ -25,7 +25,7 @@ export default function About(){
             </p>
 
             <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#201060]">QMS policy</p>
+              <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#010ed0]">QMS policy</p>
               <p className="mt-2 text-[14px] leading-relaxed text-slate-700">{site.qms}</p>
             </div>
 

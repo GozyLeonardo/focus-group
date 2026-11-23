@@ -36,7 +36,7 @@ export default function Contact(){
               </div>
               <Link href="/client-support" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#d02010]">
                 <span className="text-[13px] font-semibold text-slate-500">Existing client</span>
-                <span className="text-[14px] font-bold text-[#201060]">Client support →</span>
+                <span className="text-[14px] font-bold text-[#010ed0]">Client support →</span>
               </Link>
             </div>
 

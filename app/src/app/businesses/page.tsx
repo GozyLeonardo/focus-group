@@ -12,7 +12,7 @@ export const metadata = {
 export default function BusinessesPage(){
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-[#241a80] bg-[#201060] py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden border-b border-[#0a17e6] bg-[#010ed0] py-16 text-white sm:py-20">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(45rem_25rem_at_85%_-20%,rgba(255,255,255,.22),transparent_65%)]" />
         <div className="container-x relative">
           <p className="eyebrow !text-white/80">The group</p>

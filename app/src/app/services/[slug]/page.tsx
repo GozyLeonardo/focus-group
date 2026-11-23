@@ -25,7 +25,7 @@ export default async function Svc({ params }: { params: Promise<{ slug: string }
       <section className="border-b border-slate-100 bg-[#071033] py-14 text-white sm:py-18">
         <div className="container-x">
           <Link href="/services" className="text-[12px] font-semibold text-white/50 hover:text-white">← All services</Link>
-          <p className="eyebrow mt-6 !text-[#b6a9ff]">Service</p>
+          <p className="eyebrow mt-6 !text-[#8fa0ff]">Service</p>
           <h1 className="mt-2 max-w-3xl text-[clamp(1.8rem,3.6vw,2.75rem)] font-bold leading-tight">{s.name}</h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70">{s.desc}</p>
         </div>

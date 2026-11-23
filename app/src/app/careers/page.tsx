@@ -52,13 +52,13 @@ export default function Careers(){
 
           <div className="mt-6 space-y-3">
             {roles.map(r=>(
-              <details key={r.title} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white open:border-[#201060] open:shadow-sm">
+              <details key={r.title} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white open:border-[#010ed0] open:shadow-sm">
                 <summary className="flex cursor-pointer list-none flex-col gap-2 p-5 marker:hidden sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <p className="font-display text-[15px] font-bold">{r.title}</p>
                     <p className="text-[13px] text-slate-500">{r.location} · {r.type}</p>
                   </div>
-                  <span className="flex items-center gap-2 text-[12px] font-bold text-[#201060]">
+                  <span className="flex items-center gap-2 text-[12px] font-bold text-[#010ed0]">
                     <span className="group-open:hidden">View role</span>
                     <span className="hidden group-open:inline">Hide role</span>
                     <span className="transition group-open:rotate-180">▾</span>
@@ -69,7 +69,7 @@ export default function Careers(){
                   <ul className="mt-3 space-y-1.5">
                     {r.points.map(p=>(
                       <li key={p} className="flex gap-2 text-[13.5px] leading-relaxed text-slate-600">
-                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#201060]"/>
+                        <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#010ed0]"/>
                         {p}
                       </li>
                     ))}
@@ -81,7 +81,7 @@ export default function Careers(){
           </div>
 
           <p className="mt-6 text-[14px] text-slate-600">
-            Don&apos;t see your role? Send your CV to <a href={`mailto:${site.recruitmentEmail}`} className="font-semibold text-[#201060] underline-offset-2 hover:underline">{site.recruitmentEmail}</a> and tell us what you would build.
+            Don&apos;t see your role? Send your CV to <a href={`mailto:${site.recruitmentEmail}`} className="font-semibold text-[#010ed0] underline-offset-2 hover:underline">{site.recruitmentEmail}</a> and tell us what you would build.
           </p>
         </div>
       </section>

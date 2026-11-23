@@ -37,7 +37,7 @@ export default function BusinessFilter(){
               aria-label={`${f.label} (${count})`}
               className={`rounded-full border px-4 py-2 text-[12.5px] font-semibold transition ${
                 isActive
-                  ? "border-[#201060] bg-[#201060] text-white shadow-[0_8px_20px_-12px_rgba(1,14,208,.8)]"
+                  ? "border-[#010ed0] bg-[#010ed0] text-white shadow-[0_8px_20px_-12px_rgba(1,14,208,.8)]"
                   : "border-slate-300 bg-white text-slate-600 hover:border-[#d02010] hover:text-[#d02010]"
               }`}
             >
@@ -68,10 +68,10 @@ export default function BusinessFilter(){
                   <Image src={b.logo} alt={b.name} width={280} height={80} className="max-h-14 w-auto object-contain"/>
                 </div>
                 <div className="flex flex-1 flex-col p-7">
-                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#201060]">{b.theme}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{b.theme}</p>
                   <h2 className="mt-2 font-display text-xl font-bold">{b.name}</h2>
                   <p className="mt-2 flex-1 text-[14px] leading-relaxed text-slate-600">{b.desc}</p>
-                  <span className="mt-5 text-[13px] font-bold text-[#201060]">Learn more →</span>
+                  <span className="mt-5 text-[13px] font-bold text-[#010ed0]">Learn more →</span>
                 </div>
               </Link>
             </motion.div>

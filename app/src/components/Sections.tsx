@@ -18,13 +18,13 @@ export function Hero(){
         <div className="contents lg:block">
           <div>
             <div className="hero-rise hero-rise-1 flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full border border-[#ddd3ff] bg-[#f2eeff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#201060]">ISO 9001:2015 CERTIFIED</span>
+              <span className="rounded-full border border-[#d9e0ff] bg-[#f4f6ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#010ed0]">ISO 9001:2015 CERTIFIED</span>
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">RC 1511690</span>
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">Nationwide coverage</span>
             </div>
 
             <h1 className="hero-rise hero-rise-2 mt-6 text-[clamp(2.4rem,5vw,3.9rem)] font-bold leading-[1.04]">
-              Simplifying IT<br/>for a <span className="text-[#201060]">complex world.</span>
+              Simplifying IT<br/>for a <span className="text-[#010ed0]">complex world.</span>
             </h1>
 
             <p className="hero-rise hero-rise-3 mt-5 max-w-xl text-[16px] leading-relaxed text-slate-600 sm:text-[17px]">
@@ -87,10 +87,10 @@ export function Businesses(){
                   <Image src={b.logo} alt={b.name} width={260} height={70} className="max-h-12 w-auto object-contain"/>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#201060]">{b.theme}</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{b.theme}</p>
                   <h3 className="mt-2 font-display text-lg font-bold">{b.name}</h3>
                   <p className="mt-2 flex-1 text-[14px] leading-relaxed text-slate-600">{b.desc}</p>
-                  <span className="mt-5 text-[13px] font-bold text-[#201060]">Learn more →</span>
+                  <span className="mt-5 text-[13px] font-bold text-[#010ed0]">Learn more →</span>
                 </div>
               </Link>
             </Reveal>
@@ -98,7 +98,7 @@ export function Businesses(){
           <Reveal delay={.3}>
             <Link href="/businesses" className="group flex h-full min-h-[240px] flex-col justify-between rounded-2xl border border-[#071033] bg-[#071033] p-6 text-white transition hover:bg-[#0b1740]">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#b6a9ff]">The group</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#8fa0ff]">The group</p>
                 <h3 className="mt-2 font-display text-lg font-bold">See all five businesses</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-white/65">One ISO 9001:2015 quality system across every company.</p>
               </div>
@@ -123,7 +123,7 @@ export function Why(){
           {site.why.map((w,i)=>(
             <Reveal key={w.title} delay={i*.07}>
               <article className="card h-full p-6">
-                <p className="font-display text-xs font-bold text-[#201060]">0{i+1}</p>
+                <p className="font-display text-xs font-bold text-[#010ed0]">0{i+1}</p>
                 <h3 className="mt-3 font-display text-base font-bold">{w.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-slate-600">{w.desc}</p>
               </article>
@@ -140,10 +140,10 @@ export function Services(){
     <section className="bg-[#071033] py-20 text-white sm:py-24">
       <div className="container-x">
         <Reveal>
-          <p className="eyebrow !text-[#b6a9ff]">Capabilities</p>
+          <p className="eyebrow !text-[#8fa0ff]">Capabilities</p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
             <h2 className="text-[clamp(1.9rem,3.4vw,2.75rem)] font-bold leading-tight">What we deliver</h2>
-            <Link href="/faq" className="text-[13px] font-bold text-[#b6a9ff] hover:text-white">Read the FAQs →</Link>
+            <Link href="/faq" className="text-[13px] font-bold text-[#8fa0ff] hover:text-white">Read the FAQs →</Link>
           </div>
         </Reveal>
         <div className="mt-10 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
@@ -153,7 +153,7 @@ export function Services(){
                 <p className="text-[10px] font-bold tracking-[.14em] text-white/35">0{i+1}</p>
                 <h3 className="mt-3 font-display text-lg font-bold">{s.name}</h3>
                 <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-white/60">{s.desc}</p>
-                <span className="mt-5 text-[13px] font-bold text-[#b6a9ff] group-hover:text-white">Explore →</span>
+                <span className="mt-5 text-[13px] font-bold text-[#8fa0ff] group-hover:text-white">Explore →</span>
               </Link>
             </Reveal>
           ))}
@@ -175,12 +175,12 @@ export function Leadership(){
         <Reveal delay={.12}>
           <p className="eyebrow">From the president</p>
           <blockquote className="relative mt-5 font-display text-[clamp(1.35rem,2.3vw,1.85rem)] font-semibold leading-snug text-[#071033]">
-            <span aria-hidden className="absolute -left-1 -top-6 select-none font-display text-[3rem] leading-none text-[#201060]/20">“</span>
+            <span aria-hidden className="absolute -left-1 -top-6 select-none font-display text-[3rem] leading-none text-[#010ed0]/20">“</span>
             {site.president.quote}
           </blockquote>
           <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-slate-600">{site.president.lead}</p>
 
-          <Link href="/president" className="group mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-[#201060] transition hover:gap-3">
+          <Link href="/president" className="group mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-[#010ed0] transition hover:gap-3">
             Read the full message
             <span aria-hidden className="transition group-hover:translate-x-0.5">→</span>
           </Link>
@@ -224,7 +224,7 @@ export function Process(){
             <Reveal key={s[0]} delay={i*.07}>
               <div className="card h-full p-6">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#201060] text-xs font-bold text-white">{i+1}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#010ed0] text-xs font-bold text-white">{i+1}</span>
                   <h3 className="font-display text-base font-bold">{s[0]}</h3>
                 </div>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-slate-600">{s[1]}</p>
@@ -249,7 +249,7 @@ export function Coverage(){
           {site.offices.map((o,i)=>(
             <Reveal key={o.name} delay={i*.07}>
               <div className="card h-full p-6">
-                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#201060]">{o.name}</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#010ed0]">{o.name}</p>
                 {o.lines.map(l=><p key={l} className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{l}</p>)}
                 {"phone" in o && o.phone ? <p className="mt-4 text-[13px] font-semibold text-[#071033]">T: {o.phone}</p> : null}
                 {"email" in o && o.email ? <p className="mt-4 text-[13px] font-semibold text-[#071033]">E: {o.email}</p> : null}
@@ -285,7 +285,7 @@ export function CTA(){
   return (
     <section className="container-x pb-20">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-[#201060] px-7 py-10 text-white sm:px-10 sm:py-12">
+        <div className="relative overflow-hidden rounded-3xl bg-[#010ed0] px-7 py-10 text-white sm:px-10 sm:py-12">
           <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10"/>
           <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div>
@@ -394,7 +394,7 @@ export function ContactForm(){
   );
 
   const inputBase = "mt-1.5 w-full rounded-lg border p-3 text-sm outline-none transition focus:ring-2";
-  const inputOk = "border-slate-300 focus:border-[#201060] focus:ring-[#201060]/10";
+  const inputOk = "border-slate-300 focus:border-[#010ed0] focus:ring-[#010ed0]/10";
   const inputBad = "border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/10";
 
   return (

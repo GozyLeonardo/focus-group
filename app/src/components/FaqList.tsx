@@ -44,7 +44,7 @@ export default function FaqList({ searchable = false }: { searchable?: boolean }
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search questions…"
-              className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#201060] focus:ring-2 focus:ring-[#201060]/10"
+              className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#010ed0] focus:ring-2 focus:ring-[#010ed0]/10"
             />
             <span aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
@@ -74,7 +74,7 @@ export default function FaqList({ searchable = false }: { searchable?: boolean }
           {items.map(f => {
             const isOpen = open.includes(f.i);
             return (
-              <div key={f.q} className={`overflow-hidden rounded-xl border bg-white transition-colors ${isOpen ? "border-[#201060]/40" : "border-slate-200"}`}>
+              <div key={f.q} className={`overflow-hidden rounded-xl border bg-white transition-colors ${isOpen ? "border-[#010ed0]/40" : "border-slate-200"}`}>
                 <h3>
                   <button
                     onClick={() => toggle(f.i)}
@@ -84,7 +84,7 @@ export default function FaqList({ searchable = false }: { searchable?: boolean }
                     className="flex w-full items-center justify-between gap-4 p-5 text-left text-[15px] font-semibold transition hover:bg-slate-50/70"
                   >
                     {f.q}
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${isOpen ? "bg-[#201060] text-white" : "bg-slate-100 text-[#201060]"}`}>
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${isOpen ? "bg-[#010ed0] text-white" : "bg-slate-100 text-[#010ed0]"}`}>
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>

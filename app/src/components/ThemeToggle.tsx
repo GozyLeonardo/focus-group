@@ -35,7 +35,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }){
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       aria-pressed={isDark}
       data-theme-toggle={ready ? theme : "pending"}
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition hover:border-[#d02010] hover:text-[#d02010] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#201060] ${className}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition hover:border-[#d02010] hover:text-[#d02010] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#010ed0] ${className}`}
     >
       {isDark ? (
         /* Sun */

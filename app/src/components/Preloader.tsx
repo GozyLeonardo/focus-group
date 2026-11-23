@@ -20,7 +20,7 @@ export default function Preloader(){
         </div>
         <p className="text-[11px] font-bold tracking-[.25em] uppercase text-slate-500">Simplifying IT for a complex world</p>
         <div className="h-1 w-56 overflow-hidden rounded-full bg-slate-100 sm:w-72">
-          <div className="preloader-bar h-full rounded-full bg-[#201060]" style={{ width: 0, background: "#201060" }}/>
+          <div className="preloader-bar h-full rounded-full bg-[#010ed0]" style={{ width: 0, background: "#010ed0" }}/>
         </div>
       </div>
     </div>

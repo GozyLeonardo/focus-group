@@ -48,7 +48,7 @@ export default function President(){
               <p className="mt-4 text-[11.5px] font-semibold uppercase tracking-[.1em] text-slate-400">{site.president.source}</p>
             </div>
 
-            <Link href="/" className="mt-8 inline-flex items-center gap-2 text-[13px] font-bold text-[#201060] transition hover:gap-3">
+            <Link href="/" className="mt-8 inline-flex items-center gap-2 text-[13px] font-bold text-[#010ed0] transition hover:gap-3">
               ← Back to the homepage
             </Link>
           </article>
