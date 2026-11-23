@@ -56,7 +56,7 @@ export default async function Biz({ params }: { params: Promise<{ slug: string }
                 <div key={title} className="rounded-xl border border-slate-200 bg-white p-5">
                   <p className="text-[14px] font-bold text-[#071033]">{title}</p>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{technical}</p>
-                  <p className="mt-2 border-t border-slate-100 pt-2 text-[12.5px] leading-relaxed text-slate-400">{plain}</p>
+                  <p className="mt-2 border-t border-slate-100 pt-2 text-[12.5px] leading-relaxed text-[#3f9a24]">{plain}</p>
                 </div>
               ))}
             </div>

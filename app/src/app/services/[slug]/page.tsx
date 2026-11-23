@@ -40,7 +40,8 @@ export default async function Svc({ params }: { params: Promise<{ slug: string }
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {["Scoping and assessment","Documented design","Implementation plan","Ongoing support"].map(t=>(
-                <div key={t} className="rounded-xl border border-slate-200 bg-white p-4">
+                <div key={t} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
+                  <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#50b030] text-[11px] font-bold text-white">✓</span>
                   <p className="text-[13.5px] font-semibold text-[#071033]">{t}</p>
                 </div>
               ))}

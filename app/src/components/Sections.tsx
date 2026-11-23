@@ -18,7 +18,7 @@ export function Hero(){
         <div className="contents lg:block">
           <div>
             <div className="hero-rise hero-rise-1 flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full border border-[#d9e0ff] bg-[#f4f6ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#010ed0]">ISO 9001:2015 CERTIFIED</span>
+              <span className="rounded-full border border-[#a8dc80] bg-[#eef8e6] px-3 py-1 text-[11px] font-bold tracking-wide text-[#2f7a1a]">ISO 9001:2015 CERTIFIED</span>
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">RC 1511690</span>
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold tracking-wide text-slate-600">Nationwide coverage</span>
             </div>
@@ -98,11 +98,11 @@ export function Businesses(){
           <Reveal delay={.3}>
             <Link href="/businesses" className="group flex h-full min-h-[240px] flex-col justify-between rounded-2xl border border-[#071033] bg-[#071033] p-6 text-white transition hover:bg-[#0b1740]">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#8fa0ff]">The group</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.14em] text-[#7ad04c]">The group</p>
                 <h3 className="mt-2 font-display text-lg font-bold">See all five businesses</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-white/65">One ISO 9001:2015 quality system across every company.</p>
               </div>
-              <span className="mt-5 text-[13px] font-bold text-white">Explore the group →</span>
+              <span className="mt-5 text-[13px] font-bold text-[#7ad04c]">Explore the group →</span>
             </Link>
           </Reveal>
         </div>
@@ -224,7 +224,7 @@ export function Process(){
             <Reveal key={s[0]} delay={i*.07}>
               <div className="card h-full p-6">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#010ed0] text-xs font-bold text-white">{i+1}</span>
+                  <span className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white ${i >= 2 ? "bg-[#50b030]" : "bg-[#010ed0]"}`}>{i+1}</span>
                   <h3 className="font-display text-base font-bold">{s[0]}</h3>
                 </div>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-slate-600">{s[1]}</p>
