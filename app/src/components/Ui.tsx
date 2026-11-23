@@ -48,7 +48,7 @@ export function CopyButton({ value, label = "Copy" }: { value: string; label?: s
       onClick={copy}
       data-copied={copied ? "true" : "false"}
       aria-label={copied ? `Copied ${value}` : `Copy ${value}`}
-      className="rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-[.1em] text-slate-400 transition hover:bg-slate-100 hover:text-[#010ed0]"
+      className="rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-[.1em] text-slate-400 transition hover:bg-slate-100 hover:text-[#d02010]"
     >
       <span aria-live="polite">{copied ? "Copied" : label}</span>
     </button>
@@ -86,7 +86,7 @@ export function BackToTop(){
       aria-label="Back to top"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
-      className={`fixed bottom-6 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#071033] shadow-lg transition-all duration-300 hover:border-[#010ed0] hover:text-[#010ed0] ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+      className={`fixed bottom-6 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#071033] shadow-lg transition-all duration-300 hover:border-[#d02010] hover:text-[#d02010] ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
     >
       <span aria-hidden className="text-lg leading-none">↑</span>
     </button>

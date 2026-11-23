@@ -18,11 +18,11 @@ export default function Support(){
           <div>
             <h2 className="text-[1.35rem] font-bold">Fastest routes to help</h2>
             <div className="mt-5 space-y-3">
-              <a href={site.phoneHref} className="block rounded-xl border border-slate-200 bg-white p-5 transition hover:border-[#010ed0]">
+              <a href={site.phoneHref} className="block rounded-xl border border-slate-200 bg-white p-5 transition hover:border-[#d02010]">
                 <p className="text-[11px] font-bold uppercase tracking-[.14em] text-slate-400">Call support</p>
                 <p className="mt-1 text-[16px] font-bold text-[#071033]">{site.phoneDisplay}</p>
               </a>
-              <a href={`mailto:${site.email}`} className="block rounded-xl border border-slate-200 bg-white p-5 transition hover:border-[#010ed0]">
+              <a href={`mailto:${site.email}`} className="block rounded-xl border border-slate-200 bg-white p-5 transition hover:border-[#d02010]">
                 <p className="text-[11px] font-bold uppercase tracking-[.14em] text-slate-400">Email support</p>
                 <p className="mt-1 text-[16px] font-bold text-[#071033]">{site.email}</p>
               </a>

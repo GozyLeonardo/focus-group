@@ -66,13 +66,13 @@ export default function ChatWidget(){
             <form onSubmit={startChat} className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
               <p className="text-[13px] leading-relaxed text-slate-600">Before we start, tell us how to reach you. Your details stay with Focus Group.</p>
               <label className="text-[11px] font-semibold text-slate-500">Name
-                <input value={name} onChange={e => setName(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[14px] outline-none focus:border-[#010ed0]" placeholder="Your name" />
+                <input value={name} onChange={e => setName(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[14px] outline-none focus:border-[#201060]" placeholder="Your name" />
               </label>
               <label className="text-[11px] font-semibold text-slate-500">Email
-                <input value={email} onChange={e => setEmail(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[14px] outline-none focus:border-[#010ed0]" placeholder="you@company.com" />
+                <input value={email} onChange={e => setEmail(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-[14px] outline-none focus:border-[#201060]" placeholder="you@company.com" />
               </label>
               <label className="flex items-start gap-2 text-[12px] leading-relaxed text-slate-500">
-                <input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#010ed0]" />
+                <input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#201060]" />
                 <span>I agree to Focus Group storing my name and email to answer my enquiry. Read our data handling in the client-support section.</span>
               </label>
               {formError && <p className="text-[12px] font-semibold text-red-600">{formError}</p>}
@@ -82,7 +82,7 @@ export default function ChatWidget(){
             <>
               <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
                 {messages.map((m, i) => (
-                  <div key={i} className={`max-w-[85%] rounded-xl px-3 py-2 text-[13.5px] leading-relaxed ${m.role === "user" ? "ml-auto bg-[#010ed0] text-white" : "bg-slate-100 text-slate-700"}`}>
+                  <div key={i} className={`max-w-[85%] rounded-xl px-3 py-2 text-[13.5px] leading-relaxed ${m.role === "user" ? "ml-auto bg-[#201060] text-white" : "bg-slate-100 text-slate-700"}`}>
                     {m.content}
                   </div>
                 ))}
@@ -92,7 +92,7 @@ export default function ChatWidget(){
                 <input
                   value={input}
                   onChange={e => setInput(e.target.value)}
-                  className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-[14px] outline-none focus:border-[#010ed0]"
+                  className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-[14px] outline-none focus:border-[#201060]"
                   placeholder="Type your message…"
                   aria-label="Message"
                 />
@@ -106,7 +106,7 @@ export default function ChatWidget(){
       <button
         onClick={() => setOpen(o => !o)}
         aria-label={open ? "Close chat" : "Chat with Focus Group"}
-        className="flex items-center gap-2 rounded-full bg-[#010ed0] px-5 py-3 text-[14px] font-semibold text-white shadow-lg transition hover:bg-[#071033]"
+        className="flex items-center gap-2 rounded-full bg-[#201060] px-5 py-3 text-[14px] font-semibold text-white shadow-lg transition hover:bg-[#071033]"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />

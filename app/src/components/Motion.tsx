@@ -92,7 +92,7 @@ export function Marquee({items}:{items:string[]}){
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-slate-50 to-transparent"/>
       <div className="marquee-track flex w-max gap-8 whitespace-nowrap text-[11px] font-bold uppercase tracking-[.2em] text-slate-500">
         {row.map((t,i)=>(
-          <span key={i} className="flex items-center gap-8">{t}<span className="text-[#010ed0]/40">◆</span></span>
+          <span key={i} className="flex items-center gap-8">{t}<span className="text-[#201060]/40">◆</span></span>
         ))}
       </div>
     </div>

@@ -20,23 +20,23 @@ export default function Contact(){
           <div>
             <h2 className="text-[1.35rem] font-bold">Direct lines</h2>
             <div className="mt-5 space-y-3">
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#010ed0]">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#d02010]">
                 <a href={site.phoneHref} className="flex flex-1 items-center justify-between gap-3">
                   <span className="text-[13px] font-semibold text-slate-500">Phone</span>
                   <span className="text-[14px] font-bold text-[#071033]">{site.phoneDisplay}</span>
                 </a>
                 <CopyButton value={site.phoneDisplay}/>
               </div>
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#010ed0]">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#d02010]">
                 <a href={`mailto:${site.email}`} className="flex flex-1 items-center justify-between gap-3">
                   <span className="text-[13px] font-semibold text-slate-500">Email</span>
                   <span className="text-[14px] font-bold text-[#071033]">{site.email}</span>
                 </a>
                 <CopyButton value={site.email}/>
               </div>
-              <Link href="/client-support" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#010ed0]">
+              <Link href="/client-support" className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#d02010]">
                 <span className="text-[13px] font-semibold text-slate-500">Existing client</span>
-                <span className="text-[14px] font-bold text-[#010ed0]">Client support →</span>
+                <span className="text-[14px] font-bold text-[#201060]">Client support →</span>
               </Link>
             </div>
 

@@ -71,7 +71,7 @@ export default function HeroVideo({
           type="button"
           onClick={toggle}
           aria-label={playing ? "Pause the group film" : "Play the group film"}
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#04091c]/85 text-white backdrop-blur-sm transition hover:bg-[#010ed0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#04091c]/85 text-white backdrop-blur-sm transition hover:bg-[#d02010] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           {playing ? (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
